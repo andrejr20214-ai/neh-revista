@@ -29,11 +29,11 @@
     ]
   },
   "nav": [
-    { "label": "Início", "href": "index.html" },
-    { "label": "Submeter", "href": "submeter.html" },
-    { "label": "Consultar", "href": "consultar.html" },
-    { "label": "Arquivo", "href": "arquivo.html" },
-    { "label": "Regulamento", "href": "regulamento.html" },
-    { "label": "Painel", "href": "painel.html" }
+    { "label": "Início", "href": "./index.html" },
+    { "label": "Submeter", "href": "./submeter.html" },
+    { "label": "Consultar", "href": "./consultar.html" },
+    { "label": "Arquivo", "href": "./arquivo.html" },
+    { "label": "Regulamento", "href": "./regulamento.html" },
+    { "label": "Painel", "href": "./painel.html" }
   ]
 }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submeter Artigo · História em Movimento</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main id="app" class="wrap main"></main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module">
+    import { getSiteData, getSubmissions, saveSubmissions, mountChrome, toast, esc } from "./assets/app.js";
+    const site = await getSiteData();
+    mountChrome(site, "submeter.html");
+    document.getElementById("app").innerHTML = `
+      <form id="form-sub" class="card" style="max-width:720px">
+        <h1>Submeter Artigo</h1>
+        <label class="field"><span>Título *</span><input name="title" required></label>
+        <label class="field"><span>Email de contacto *</span><input name="email" type="email" required></label>
+        <label class="field"><span>Área temática</span>
+          <select name="area">
+            <option>História Antiga</option>
+            <option>História Medieval</option>
+            <option>História Moderna</option>
+            <option>História Contemporânea</option>
+          </select>
+        </label>
+        <label class="field"><span>Link do manuscrito</span><input name="link" type="url" placeholder="https://..."></label>
+        <label class="field"><span>Resumo</span><textarea name="summary" rows="4"></textarea></label>
+        <div style="display:flex;gap:10px;margin-top:20px">
+          <button class="btn primary" type="submit">Registar Candidatura</button>
+          <a class="btn" href="consultar.html">Consultar</a>
+        </div>
+        <div id="receipt" style="margin-top:16px"></div>
+      </form>`;
+    document.getElementById("form-sub").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const list = await getSubmissions();
+      const code = "NEH-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      list.unshift({
+        code,
+        title: String(fd.get("title") || "").trim(),
+        email: String(fd.get("email") || "").trim().toLowerCase(),
+        area: String(fd.get("area") || ""),
+        link: String(fd.get("link") || "").trim(),
+        summary: String(fd.get("summary") || "").trim(),
+        status: "recebido",
+        note: "Aguarda triagem editorial."
+      });
+      saveSubmissions(list);
+      e.currentTarget.reset();
+      document.getElementById("receipt").innerHTML = `<div class="badge">Código gerado: <strong>${esc(code)}</strong></div>`;
+      toast("Submissão guardada: " + code);
+    });
+  </script>
+</body>
+</html>

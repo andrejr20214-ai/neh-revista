@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Editorial · História em Movimento</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main id="app" class="wrap main"></main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module">
+    import {
+      getSiteData, saveSiteData, getSubmissions, saveSubmissions,
+      mountChrome, isPanelUnlocked, unlockPanel, downloadJSON, toast, STATUS_LABELS, esc
+    } from "./assets/app.js";
+
+    const site = await getSiteData();
+    mountChrome(site, "painel.html");
+    const app = document.getElementById("app");
+
+    if (!isPanelUnlocked()) {
+      app.innerHTML = `
+        <form id="auth-form" class="card" style="max-width:440px">
+          <h1>Painel da Direção</h1>
+          <p>Introduza o PIN de acesso (padrão: 2026).</p>
+          <label class="field"><span>PIN</span><input type="password" name="pin" value="2026" required></label>
+          <button class="btn primary" style="margin-top:16px" type="submit">Entrar</button>
+        </form>`;
+      document.getElementById("auth-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pin = new FormData(e.currentTarget).get("pin");
+        if (unlockPanel(String(pin))) location.reload();
+        else toast("PIN incorreto.");
+      });
+    } else {
+      const subs = await getSubmissions();
+      app.innerHTML = `
+        <section class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div><h1>Painel Editorial & JSON</h1><p>Alterações atualizam todas as páginas e podem ser exportadas.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="btn-export-site" class="btn">Exportar site.json</button>
+            <button id="btn-export-subs" class="btn">Exportar submissions.json</button>
+          </div>
+        </section>
+        <form id="site-form" class="card">
+          <h2>Configuração do Site</h2>
+          <div class="grid-2">
+            <label class="field"><span>Título</span><input name="title" value="${esc(site.brand?.title || "")}"></label>
+            <label class="field"><span>Cor principal</span><input type="color" name="accent" value="${esc(site.theme?.accent || "#18181B")}"></label>
+            <label class="field"><span>Edição</span><input name="edition" value="${esc(site.call?.edition || "")}"></label>
+            <label class="field"><span>Prazo</span><input type="date" name="deadline" value="${esc(site.call?.deadline || "")}"></label>
+          </div>
+          <button class="btn primary" style="margin-top:16px" type="submit">Guardar site.json</button>
+        </form>
+        <section class="card">
+          <h2>Candidaturas</h2>
+          <div id="sub-rows" style="display:grid;gap:12px;margin-top:14px">
+            ${subs.map((s, idx) => `
+              <div class="card" style="padding:18px;display:grid;gap:10px">
+                <strong>${esc(s.code)} · ${esc(s.title)}</strong>
+                <div class="grid-2">
+                  <select data-idx="${idx}" class="status-sel">
+                    ${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${s.status === k ? "selected" : ""}>${v}</option>`).join("")}
+                  </select>
+                  <input data-idx="${idx}" class="note-in" value="${esc(s.note || "")}" placeholder="Parecer / nota editorial">
+                </div>
+              </div>`).join("")}
+          </div>
+          <button id="btn-save-subs" class="btn primary" style="margin-top:16px" type="button">Guardar Candidaturas</button>
+        </section>`;
+
+      document.getElementById("site-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        site.brand = { ...site.brand, title: String(fd.get("title") || "") };
+        site.theme = { ...site.theme, accent: String(fd.get("accent") || "#18181B") };
+        site.call = { ...site.call, edition: String(fd.get("edition") || ""), deadline: String(fd.get("deadline") || "") };
+        saveSiteData(site);
+        mountChrome(site, "painel.html");
+        toast("Configuração guardada.");
+      });
+
+      document.getElementById("btn-save-subs").addEventListener("click", () => {
+        document.querySelectorAll(".status-sel").forEach((sel) => { subs[Number(sel.dataset.idx)].status = sel.value; });
+        document.querySelectorAll(".note-in").forEach((inp) => { subs[Number(inp.dataset.idx)].note = inp.value; });
+        saveSubmissions(subs);
+        toast("Candidaturas atualizadas.");
+      });
+
+      document.getElementById("btn-export-site").addEventListener("click", () => downloadJSON("site.json", site));
+      document.getElementById("btn-export-subs").addEventListener("click", () => downloadJSON("submissions.json", subs));
+    }
+  </script>
+</body>
+</html>

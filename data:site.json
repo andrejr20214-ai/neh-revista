@@ -1,0 +1,39 @@
+{
+  "brand": {
+    "seal": "NEH",
+    "title": "História em Movimento",
+    "subtitle": "NEH-FLUL · Revista Científica Estudantil",
+    "footer": "Faculdade de Letras da Universidade de Lisboa · Alameda da Universidade, 1600-214 Lisboa"
+  },
+  "theme": {
+    "bg": "#FAFAF8",
+    "ink": "#141413",
+    "accent": "#18181B",
+    "gold": "#A67922",
+    "line": "#EAE6DF"
+  },
+  "call": {
+    "edition": "Edição n.º 2",
+    "open": true,
+    "deadline": "2027-01-31",
+    "badge": "Chamada de Artigos Aberta",
+    "heroTitle": "Tem um artigo científico?",
+    "heroLead": "Submeta o seu manuscrito para arbitragem por pares e publicação em acesso aberto."
+  },
+  "regulation": {
+    "title": "Regulamento & Normas Editoriais",
+    "items": [
+      "Artigos científicos: 4.000 a 8.000 palavras (incluindo notas).",
+      "Recensões críticas: 1.000 a 2.000 palavras.",
+      "Envio de ligação ativa para o manuscrito (.DOCX ou Google Docs)."
+    ]
+  },
+  "nav": [
+    { "label": "Início", "href": "index.html" },
+    { "label": "Submeter", "href": "submeter.html" },
+    { "label": "Consultar", "href": "consultar.html" },
+    { "label": "Arquivo", "href": "arquivo.html" },
+    { "label": "Regulamento", "href": "regulamento.html" },
+    { "label": "Painel", "href": "painel.html" }
+  ]
+}

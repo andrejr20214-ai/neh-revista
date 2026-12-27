@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquivo · História em Movimento</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main id="app" class="wrap main"></main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module">
+    import { getSiteData, getSubmissions, mountChrome, esc } from "./assets/app.js";
+    const site = await getSiteData();
+    const accepted = (await getSubmissions()).filter((s) => s.status === "aceite");
+    mountChrome(site, "arquivo.html");
+    document.getElementById("app").innerHTML = `
+      <section class="card"><h1>Arquivo Digital</h1><p>Artigos aceites após arbitragem por pares.</p></section>
+      <section class="grid-2">
+        ${accepted.map((a) => `
+          <article class="card">
+            <span class="badge">${esc(a.area || "História")}</span>
+            <h2 style="margin-top:10px">${esc(a.title)}</h2>
+            <p>${esc(a.summary || "")}</p>
+          </article>`).join("") || `<div class="card"><p>Ainda não existem artigos aceites no arquivo.</p></div>`}
+      </section>`;
+  </script>
+</body>
+</html>

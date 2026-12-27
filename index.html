@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>NEH · Revista & Candidaturas de Artigos — História em Movimento</title>
+  <title>NEH · Revista &amp; Candidaturas de Artigos — História em Movimento</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,15 +42,74 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="./styles.css">
+  <style>
+    :root {
+      --bg-alabaster: #FAFAF8;
+      --text-ink: #141413;
+      --color-wine: #18181B;
+      --color-wine-dark: #09090B;
+      --color-wine-light: #3F3F46;
+      --color-wine-soft: rgba(24, 24, 27, 0.06);
+      --color-gold: #A67922;
+      --color-gold-light: #C99A3B;
+      --color-gold-soft: rgba(166, 121, 34, 0.08);
+      --border-sand: #EAE6DF;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-alabaster);
+      color: var(--text-ink);
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+    }
+    .dark body {
+      background-color: #0F0E0D;
+      color: #F4F1EC;
+    }
+    h1, h2, h3, .font-editorial {
+      font-family: var(--font-serif);
+      font-variation-settings: "SOFT" 40, "WONK" 0;
+      letter-spacing: -0.02em;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #DCD6CC; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #2D2A26; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+
+    body.cms-live-mode [data-cms-path] {
+      outline: 1.5px dashed rgba(166, 121, 34, 0.7);
+      outline-offset: 4px;
+      border-radius: 4px;
+      cursor: text;
+      transition: outline-color 0.15s, background-color 0.15s;
+    }
+    body.cms-live-mode [data-cms-path]:hover,
+    body.cms-live-mode [data-cms-path]:focus {
+      outline: 1.5px solid var(--color-wine);
+      background-color: rgba(166, 121, 34, 0.06);
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col transition-colors duration-200 selection:bg-wine selection:text-white">
+
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Modal Container -->
   <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs overflow-y-auto"></div>
 
+  <!-- Minimalist Sticky Top Header -->
   <header class="sticky top-0 z-40 bg-alabaster/85 dark:bg-[#0F0E0D]/85 backdrop-blur-md border-b border-sand dark:border-stone-800/80 transition-colors no-print">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
       <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Brand Identity -->
         <button onclick="navigate('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
           <div id="hdr-logo-box" class="w-10 h-10 rounded-full bg-wine text-white flex flex-col items-center justify-center group-hover:bg-wine-dark transition-colors shrink-0 overflow-hidden">
             <img id="hdr-logo-img" src="" alt="Logótipo" class="hidden w-full h-full object-contain">
@@ -68,21 +127,28 @@
           </div>
         </button>
 
+        <!-- Clean Desktop Navigation -->
         <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 whitespace-nowrap"></nav>
 
+        <!-- Right Controls -->
         <div class="flex items-center gap-2">
           <button id="btn-dir-access" onclick="handleDirectionAccess()" aria-label="Acesso Editorial" title="Acesso Editorial" class="p-2.5 rounded-full border transition-all"></button>
+
           <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2 rounded-full border border-sand dark:border-stone-800 text-stone-700 dark:text-stone-200">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
       </div>
     </div>
+
+    <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav" class="hidden lg:hidden border-t border-sand dark:border-stone-800 bg-white dark:bg-[#141312] px-5 py-4 space-y-1"></div>
   </header>
 
+  <!-- Main Content -->
   <main id="app" class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-16"></main>
 
+  <!-- Minimalist Institutional Footer -->
   <footer class="border-t border-sand dark:border-stone-800/80 mt-24 no-print">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -102,6 +168,3248 @@
     </div>
   </footer>
 
-  <script src="./app.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBy2lKBIy4NyfAPggydMOxPXx25pHPLEpk",
+  authDomain: "revista-neh-flul.firebaseapp.com",
+  databaseURL: "https://revista-neh-flul-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "revista-neh-flul",
+  storageBucket: "revista-neh-flul.firebasestorage.app",
+  messagingSenderId: "430370132416",
+  appId: "1:430370132416:web:d52c996f7ebcfbdbce7825",
+  measurementId: "G-W3M50JR6ND"
+};
+
+const MEM_STORE = {};
+const SAFE_STORE = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return MEM_STORE[k] || null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { MEM_STORE[k] = String(v); } },
+  remove(k) { try { window.localStorage.removeItem(k); } catch (e) { delete MEM_STORE[k]; } }
+};
+
+const AREAS = [
+  "História Antiga",
+  "História Medieval",
+  "História Moderna",
+  "História Contemporânea",
+  "Arqueologia",
+  "Historiografia e Teoria da História",
+  "História da Arte",
+  "História Global e dos Impérios",
+  "História Pública e Digital"
+];
+
+const TIPOLOGIAS = [
+  "Artigo Científico",
+  "Ensaio Bibliográfico",
+  "Recensão Crítica",
+  "Transcrição Comentada de Fonte",
+  "Outro - Indique nas observações"
+];
+
+const CICLOS = [
+  "Licenciatura",
+  "Mestrado",
+  "Doutoramento",
+  "Investigador Integrado / Pós-Doc"
+];
+
+const STATUS_META = {
+  recebido:  { label: "Recebido", badge: "bg-stone-100 text-stone-700 border-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:border-stone-700", dot: "bg-stone-500" },
+  revisao:   { label: "Em Revisão", badge: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800", dot: "bg-amber-500" },
+  revisoes:  { label: "Revisões Solicitadas (Verifique o seu email)", badge: "bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800", dot: "bg-orange-500" },
+  revista:   { label: "Versão Revista Env.", badge: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800", dot: "bg-indigo-500" },
+  aceite:    { label: "Aceite", badge: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800", dot: "bg-emerald-600" },
+  rejeitado: { label: "Não Aceite", badge: "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800", dot: "bg-rose-600" }
+};
+
+function getDefaultCMS() {
+  return {
+    theme: {
+      wine: "#18181B",
+      gold: "#A67922",
+      alabaster: "#FAFAF8",
+      fontSerif: "'Fraunces', Georgia, serif",
+      fontSans: "'Plus Jakarta Sans', system-ui, sans-serif"
+    },
+    brand: {
+      logoUrl: "",
+      seal: "NEH",
+      sealSub: "FLUL",
+      issn: "n.º 2",
+      title: 'Revista "História em Movimento"',
+      subtitle: "NEH-FLUL · Plataforma de Submissão de Artigos",
+      footerBrand: "NEH · FLUL",
+      footerInst: "Faculdade de Letras da Universidade de Lisboa",
+      footerDesc: "Alameda da Universidade, 1600-214 Lisboa · Publicação científica estudantil com arbitragem por pares."
+    },
+    nav: {
+      home: "Início",
+      submeter: "Submeter Artigo",
+      consultar: "Consultar Estado",
+      arquivo: "Arquivo & Revista",
+      regulamento: "Regulamento"
+    },
+    home: {
+      badgeOpen: "Chamada de Artigos Aberta",
+      badgeClosed: "Chamada Encerrada",
+      instTag: "Faculdade de Letras · ULisboa",
+      heroTitlePrefix: "Tem um artigo científico?",
+      heroTitleHighlight: 'Submete à revista "História em Movimento"',
+      heroSubtitle: 'Plataforma oficial de submissão, arbitragem científica por pares e publicação digital do Núcleo de Estudantes de História da FLUL.',
+      ctaPrimary: "Submeter Artigo",
+      ctaSecondary: "Acompanhar Candidatura",
+      flowEyebrow: "Processo Editorial",
+      flowTitle: "Da submissão à publicação",
+      etapas: [
+        { num: "01", title: "Submissão", desc: "Partilha do link do manuscrito, resumo e metadados científicos." },
+        { num: "02", title: "Triagem", desc: "Verificação formal pela Comissão Científica das normas editoriais." },
+        { num: "03", title: "Arbitragem", desc: "Avaliação científica por pares especialistas na área temática." },
+        { num: "04", title: "Edição", desc: "Incorporação de sugestões e revisão tipográfica final." },
+        { num: "05", title: "Publicação", desc: "Acesso aberto na edição digital, prevista para outubro de 2027." }
+      ],
+      checklistEyebrow: "Preparação",
+      checklistTitle: "Requisitos antes de submeter",
+      checklistSubtitle: "Assegure que o seu manuscrito cumpre os critérios essenciais da revista:",
+      checklistItems: [
+        "Texto inédito em formato Word (.DOCX) ou Google Docs com link partilhado.",
+        "Identificação completa do(s) autor(es) e afiliação institucional.",
+        "Extensão entre 4.000 e 8.000 palavras (incluindo notas de rodapé).",
+        "Permissão de leitura ativa («Qualquer pessoa com o link pode ver»)."
+      ],
+      quickEyebrow: "Seguimento",
+      quickTitle: "Consultar candidatura",
+      quickSubtitle: "Introduza o código único de registo (ex.: NEH-2026-M38P2) ou o email de submissão para acompanhar o parecer."
+    },
+    submeter: {
+      eyebrow: "Portal de Submissão",
+      title: "Submeter Artigo Científico",
+      closedTitle: "Chamada de Artigos Encerrada",
+      closedDesc: "De momento não estamos a aceitar novas submissões. Consulte o Arquivo Digital ou acompanhe uma submissão já submetida.",
+      declaration: "Declaro sob compromisso de honra académica que o artigo submetido é original, inédito, não se encontra simultaneamente em apreciação noutra revista científica e respeito integralmente as normas éticas e de citação do NEH · FLUL."
+    },
+    consultar: {
+      eyebrow: "Acompanhamento Editorial",
+      title: "Consultar Estado & Pareceres",
+      subtitle: "Pesquise pelo código único de registo atribuído na submissão ou pelo endereço de email do autor."
+    },
+    arquivo: {
+      eyebrow: "Repositório Aberto · ISSN 2184-902X",
+      title: "Arquivo Digital da Revista NEH",
+      subtitle: "Artigos científicos aprovados por arbitragem científica e publicados pelo Núcleo de Estudantes de História da FLUL."
+    },
+    regulamento: {
+      eyebrow: "Normas Editoriais",
+      title: "Regulamento & Normas de Formatação",
+      pdfUrl: "",
+      pdfName: "",
+      pdfDataUrl: "",
+      sec1Title: "1. Extensão e Tipologias",
+      sec1Items: [
+        "Artigos Científicos: 4.000 a 8.000 palavras (incluindo notas).",
+        "Ensaios Bibliográficos: 3.000 a 5.000 palavras.",
+        "Recensões Críticas: 1.000 a 2.000 palavras (obras publicadas nos últimos 3 anos).",
+        "Transcrições de Fontes: Até 6.000 palavras com estudo introdutório."
+      ],
+      sec2Title: "2. Apresentação Gráfica",
+      sec2Items: [
+        "Tipo de letra Garamond ou Times New Roman, corpo 12 pt, espaçamento 1,5.",
+        "Notas de rodapé em corpo 10 pt, espaçamento simples, numeradas sequencialmente.",
+        "Imagens, mapas e gráficos entregues com resolução mínima de 300 dpi e legendas completas."
+      ],
+      faqs: [
+        { q: "Quem pode submeter artigos à Revista do NEH FLUL?", a: "Estudantes de Licenciatura, Mestrado, Doutoramento e investigadores em início de carreira de História, Arqueologia, História da Arte e áreas afins, da FLUL ou de outras instituições nacionais e internacionais." },
+        { q: "Posso submeter um trabalho realizado no âmbito de um seminário curricular?", a: "Sim, desde que o texto seja adaptado ao formato de artigo científico inédito (4.000 a 8.000 palavras), cumpra as normas de citação e não tenha sido publicado anteriormente." },
+        { q: "Como funciona a arbitragem científica por pares?", a: "Após a triagem formal da Comissão Científica, o manuscrito identificado é enviado a dois revisores externos ou docentes/investigadores especialistas na área para avaliação." },
+        { q: "Quanto tempo demora o processo de avaliação?", a: "O prazo médio de resposta é de 3 a 4 semanas após o fecho da chamada ou da receção do manuscrito." },
+        { q: "Posso submeter mais do que um artigo na mesma edição?", a: "Cada autor pode submeter até dois trabalhos distintos (por exemplo, um artigo científico e uma recensão crítica), mediante registos separados." }
+      ]
+    }
+  };
+}
+
+const STATE = {
+  view: "home",
+  mobileMenu: false,
+  dark: false,
+  editorMode: false,
+  liveEditMode: false,
+  builderTargetPage: "home",
+  fb: {
+    enabled: false,
+    connected: false,
+    userEmail: "",
+    auth: null,
+    db: null,
+    storage: null,
+    fs: null,
+    st: null,
+    au: null,
+    unsubDir: null
+  },
+  cms: getDefaultCMS(),
+  config: {
+    edicao: "Edição n.º 2",
+    prazo: "2027-01-31T23:59:59",
+    aberta: true,
+    tempoMedioDias: 24,
+    pinDirecao: "2026"
+  },
+  submissions: [],
+  reviews: {},
+  step: 1,
+  draftSavedAt: null,
+  form: {
+    titulo: "",
+    subtitulo: "",
+    autores: [{ nome: "", afiliacao: "FLUL — Universidade de Lisboa", orcid: "" }],
+    email: "",
+    ciclo: "Mestrado",
+    area: "História Moderna",
+    tipologia: "Artigo Científico",
+    orientador: "",
+    resumo: "",
+    abstractEn: "",
+    keywords: [],
+    kwInput: "",
+    cronologia: "",
+    notaEditores: "",
+    fileLink: "",
+    fileName: "",
+    fileSize: "",
+    fileUrl: "",
+    anonChecks: [false, false],
+    declaracaoOriginalidade: false
+  },
+  busy: false,
+  receipt: null,
+  lookupQuery: "",
+  lookupResults: null,
+  lookupLoading: false,
+  revisionNote: "",
+  revisionLink: "",
+  archiveQuery: "",
+  archiveArea: "todas",
+  archiveCiclo: "todos",
+  archiveSort: "recentes",
+  faqQuery: "",
+  dirMainTab: "editorial",
+  cmsSubTab: "builder",
+  dirViewMode: "lista",
+  dirFilter: "todos",
+  dirQuery: ""
+};
+
+function getSeedData() {
+  return { submissions: [], reviews: {} };
+}
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtDate = t => new Date(t).toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" });
+const fmtDateTime = t => new Date(t).toLocaleDateString("pt-PT", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const countWords = s => (String(s || "").trim().match(/\S+/g) || []).length;
+
+function adjustHex(hex, factor) {
+  let c = (hex || "#6E1423").replace("#", "");
+  if (c.length === 3) c = c.split("").map(x => x + x).join("");
+  const num = parseInt(c, 16);
+  const r = Math.min(255, Math.max(0, Math.round(((num >> 16) & 255) * factor)));
+  const g = Math.min(255, Math.max(0, Math.round(((num >> 8) & 255) * factor)));
+  const b = Math.min(255, Math.max(0, Math.round((num & 255) * factor)));
+  return "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
+function hexToSoft(hex, alpha = 0.06) {
+  let c = (hex || "#6E1423").replace("#", "");
+  if (c.length === 3) c = c.split("").map(x => x + x).join("");
+  const num = parseInt(c, 16);
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function applyCMSToDOM() {
+  const { theme, brand } = STATE.cms;
+  const root = document.documentElement;
+  root.style.setProperty("--color-wine", theme.wine);
+  root.style.setProperty("--color-wine-dark", adjustHex(theme.wine, 0.78));
+  root.style.setProperty("--color-wine-light", adjustHex(theme.wine, 1.25));
+  root.style.setProperty("--color-wine-soft", hexToSoft(theme.wine, 0.07));
+  root.style.setProperty("--color-gold", theme.gold);
+  root.style.setProperty("--color-gold-light", adjustHex(theme.gold, 1.18));
+  root.style.setProperty("--color-gold-soft", hexToSoft(theme.gold, 0.09));
+  root.style.setProperty("--bg-alabaster", theme.alabaster);
+  root.style.setProperty("--font-serif", theme.fontSerif);
+  root.style.setProperty("--font-sans", theme.fontSans);
+
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  const logoImg = document.getElementById("hdr-logo-img");
+  const logoTxtWrap = document.getElementById("hdr-logo-text-wrap");
+  const logoBox = document.getElementById("hdr-logo-box");
+  if (logoImg && logoTxtWrap && logoBox) {
+    if (brand.logoUrl && brand.logoUrl.trim()) {
+      logoImg.src = brand.logoUrl.trim();
+      logoImg.classList.remove("hidden");
+      logoTxtWrap.classList.add("hidden");
+      logoBox.classList.remove("bg-wine", "text-white", "group-hover:bg-wine-dark");
+      logoBox.classList.add("bg-white", "dark:bg-stone-900", "p-1");
+    } else {
+      logoImg.src = "";
+      logoImg.classList.add("hidden");
+      logoTxtWrap.classList.remove("hidden");
+      logoBox.classList.add("bg-wine", "text-white", "group-hover:bg-wine-dark");
+      logoBox.classList.remove("bg-white", "dark:bg-stone-900", "p-1");
+    }
+  }
+  setText("hdr-seal", brand.seal);
+  setText("hdr-seal-sub", brand.sealSub);
+  setText("hdr-title", brand.title);
+  setText("hdr-issn", brand.issn);
+  setText("hdr-subtitle", brand.subtitle);
+  setText("ftr-brand", brand.footerBrand);
+  setText("ftr-inst", brand.footerInst);
+  setText("ftr-desc", brand.footerDesc);
+  const ftrBtns = document.getElementById("ftr-custom-buttons");
+  if (ftrBtns) ftrBtns.innerHTML = renderCustomButtonsList(STATE.cms.footerCustomButtons || [], true);
+  document.title = `${brand.title} — ${brand.seal} · ${brand.sealSub}`;
+  let customStyleEl = document.getElementById("cms-custom-style");
+  if (!customStyleEl) {
+    customStyleEl = document.createElement("style");
+    customStyleEl.id = "cms-custom-style";
+    document.head.appendChild(customStyleEl);
+  }
+  customStyleEl.textContent = STATE.cms.customCss || "";
+}
+
+function genCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return `NEH-${new Date().getFullYear()}-${code}`;
+}
+
+function getReview(numero) {
+  return STATE.reviews[numero] || {
+    status: "recebido",
+    revisores: [],
+    scores: { originalidade: 0, metodologia: 0, fontes: 0, clareza: 0 },
+    comment: "",
+    internalNote: "",
+    hist: []
+  };
+}
+
+function getCountdown() {
+  const diff = new Date(STATE.config.prazo) - Date.now();
+  if (diff <= 0) return { open: false, days: 0, hours: 0, mins: 0 };
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  return { open: STATE.config.aberta, days, hours, mins };
+}
+
+function toast(message, type = "info") {
+  const container = document.getElementById("toast-container");
+  const styles = {
+    success: "bg-emerald-950 text-emerald-50 border-emerald-800",
+    error: "bg-rose-950 text-rose-50 border-rose-800",
+    info: "bg-stone-900 text-stone-50 border-stone-800 dark:bg-stone-800"
+  };
+  const icons = {
+    success: `<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`,
+    error: `<svg class="w-4 h-4 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+    info: `<svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+  };
+  const el = document.createElement("div");
+  el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-floating text-xs font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+  el.innerHTML = `${icons[type] || icons.info}<span class="flex-1">${esc(message)}</span>`;
+  container.appendChild(el);
+  requestAnimationFrame(() => el.classList.remove("translate-y-2", "opacity-0"));
+  setTimeout(() => {
+    el.classList.add("opacity-0", "translate-y-2");
+    setTimeout(() => el.remove(), 300);
+  }, 3800);
+}
+
+function mergeCMS(saved) {
+  const def = getDefaultCMS();
+  if (!saved) return def;
+  return {
+    customNavLinks: Array.isArray(saved.customNavLinks) ? saved.customNavLinks : [],
+    customPages: Array.isArray(saved.customPages) ? saved.customPages : [],
+    pageBlocks: {
+      home: Array.isArray(saved.pageBlocks?.home) ? saved.pageBlocks.home : [],
+      submeter: Array.isArray(saved.pageBlocks?.submeter) ? saved.pageBlocks.submeter : [],
+      consultar: Array.isArray(saved.pageBlocks?.consultar) ? saved.pageBlocks.consultar : [],
+      arquivo: Array.isArray(saved.pageBlocks?.arquivo) ? saved.pageBlocks.arquivo : [],
+      regulamento: Array.isArray(saved.pageBlocks?.regulamento) ? saved.pageBlocks.regulamento : [],
+      ...(saved.pageBlocks || {})
+    },
+    heroCustomButtons: Array.isArray(saved.heroCustomButtons) ? saved.heroCustomButtons : [],
+    footerCustomButtons: Array.isArray(saved.footerCustomButtons) ? saved.footerCustomButtons : [],
+    customCss: typeof saved.customCss === "string" ? saved.customCss : "",
+    theme: { ...def.theme, ...(saved.theme || {}) },
+    brand: { ...def.brand, ...(saved.brand || {}) },
+    nav: { ...def.nav, ...(saved.nav || {}) },
+    home: {
+      ...def.home,
+      ...(saved.home || {}),
+      etapas: Array.isArray(saved.home?.etapas) ? saved.home.etapas : def.home.etapas,
+      checklistItems: Array.isArray(saved.home?.checklistItems) ? saved.home.checklistItems : def.home.checklistItems
+    },
+    submeter: { ...def.submeter, ...(saved.submeter || {}) },
+    consultar: { ...def.consultar, ...(saved.consultar || {}) },
+    arquivo: { ...def.arquivo, ...(saved.arquivo || {}) },
+    regulamento: {
+      ...def.regulamento,
+      ...(saved.regulamento || {}),
+      sec1Items: Array.isArray(saved.regulamento?.sec1Items) ? saved.regulamento.sec1Items : def.regulamento.sec1Items,
+      sec2Items: Array.isArray(saved.regulamento?.sec2Items) ? saved.regulamento.sec2Items : def.regulamento.sec2Items,
+      faqs: Array.isArray(saved.regulamento?.faqs) ? saved.regulamento.faqs : def.regulamento.faqs
+    }
+  };
+}
+
+function loadLocalState() {
+  try {
+    document.documentElement.classList.remove("dark");
+
+    const savedCfg = SAFE_STORE.get("neh_config");
+    if (savedCfg) STATE.config = { ...STATE.config, ...JSON.parse(savedCfg) };
+
+const savedCMS = SAFE_STORE.get("neh_cms_v3");
+    if (savedCMS) {
+      const parsedCMS = JSON.parse(savedCMS);
+      if (parsedCMS.home) {
+        if (parsedCMS.home.heroTitlePrefix === "Tem um artigo ciêntífico?") parsedCMS.home.heroTitlePrefix = "Tem um artigo científico?";
+        if (parsedCMS.home.badgeClosed === "Chamada Encerrada babab") parsedCMS.home.badgeClosed = "Chamada Encerrada";
+      }
+      if (parsedCMS.brand && parsedCMS.brand.title === 'Revista"História em Movimento"') {
+        parsedCMS.brand.title = 'Revista "História em Movimento"';
+      }
+      STATE.cms = mergeCMS(parsedCMS);
+    }
+
+    const savedSubs = SAFE_STORE.get("neh_submissions");
+    const savedRevs = SAFE_STORE.get("neh_reviews");
+    if (savedSubs && savedRevs) {
+      STATE.submissions = JSON.parse(savedSubs);
+      STATE.reviews = JSON.parse(savedRevs);
+    } else {
+      const seed = getSeedData();
+      STATE.submissions = seed.submissions;
+      STATE.reviews = seed.reviews;
+      persistAll();
+    }
+
+    const savedDraft = SAFE_STORE.get("neh_draft_v2");
+    if (savedDraft) STATE.form = { ...STATE.form, ...JSON.parse(savedDraft) };
+  } catch (e) {
+    const seed = getSeedData();
+    STATE.submissions = seed.submissions;
+    STATE.reviews = seed.reviews;
+  }
+}
+
+function persistAll() {
+  SAFE_STORE.set("neh_config", JSON.stringify(STATE.config));
+  SAFE_STORE.set("neh_cms_v3", JSON.stringify(STATE.cms));
+  SAFE_STORE.set("neh_submissions", JSON.stringify(STATE.submissions));
+  SAFE_STORE.set("neh_reviews", JSON.stringify(STATE.reviews));
+}
+
+function saveDraft() {
+  SAFE_STORE.set("neh_draft_v2", JSON.stringify(STATE.form));
+  STATE.draftSavedAt = new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const ind = document.getElementById("draft-indicator");
+  if (ind) ind.textContent = `Rascunho guardado às ${STATE.draftSavedAt}`;
+}
+
+function clearDraft() {
+  SAFE_STORE.remove("neh_draft_v2");
+  STATE.form = {
+    titulo: "", subtitulo: "",
+    autores: [{ nome: "", afiliacao: "FLUL — Universidade de Lisboa", orcid: "" }],
+    email: "", ciclo: "Mestrado", area: "História Moderna", tipologia: "Artigo Científico",
+    orientador: "", resumo: "", abstractEn: "", keywords: [], kwInput: "",
+    cronologia: "", notaEditores: "", fileLink: "", fileName: "", fileSize: "", fileUrl: "",
+    anonChecks: [false, false], declaracaoOriginalidade: false
+  };
+  STATE.step = 1;
+  STATE.draftSavedAt = null;
+  toast("Rascunho limpo com sucesso.", "info");
+  render();
+}
+
+function rememberMyCode(code) {
+  try {
+    const list = JSON.parse(SAFE_STORE.get("neh_my_codes") || "[]");
+    if (!list.includes(code)) {
+      list.unshift(code);
+      SAFE_STORE.set("neh_my_codes", JSON.stringify(list.slice(0, 10)));
+    }
+  } catch (e) {}
+}
+
+function getMyCodes() {
+  try { return JSON.parse(SAFE_STORE.get("neh_my_codes") || "[]"); } catch (e) { return []; }
+}
+
+function navigate(view) {
+  STATE.view = view;
+  STATE.mobileMenu = false;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleMobileMenu() {
+  STATE.mobileMenu = !STATE.mobileMenu;
+  renderChrome();
+}
+
+function handleDirectionAccess() {
+  if (STATE.editorMode) {
+    if (STATE.view === "direcao") {
+      if (STATE.fb.connected && STATE.fb.au) {
+        STATE.fb.au.signOut(STATE.fb.auth).catch(() => {});
+      }
+      if (STATE.fb.unsubDir) { STATE.fb.unsubDir(); STATE.fb.unsubDir = null; }
+      STATE.editorMode = false;
+      STATE.fb.userEmail = "";
+      STATE.view = "home";
+      toast("Sessão da Direção terminada.", "info");
+      render();
+    } else {
+      navigate("direcao");
+    }
+    return;
+  }
+
+  if (STATE.fb.connected) {
+    openModal(`
+      <div class="p-7 sm:p-8">
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Firebase Auth</span>
+          <button onclick="closeModal()" class="text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 p-1">✕</button>
+        </div>
+        <h3 class="text-2xl font-semibold text-ink dark:text-white mb-2">Acesso da Direção</h3>
+        <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">Inicie sessão com a conta institucional autorizada do NEH · FLUL.</p>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-stone-500 mb-1.5">Email Editorial</label>
+            <input id="fb-email" type="email" placeholder="direcao@nehflul.pt" class="w-full px-4 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-sm focus:outline-none focus:border-wine">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-500 mb-1.5">Palavra-passe</label>
+            <input id="fb-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter') loginFirebaseDirection()" class="w-full px-4 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-sm focus:outline-none focus:border-wine">
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-3">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-500 hover:text-ink">Cancelar</button>
+            <button id="btn-fb-login" onclick="loginFirebaseDirection()" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-wine hover:bg-wine-dark text-white transition-colors">Iniciar Sessão</button>
+          </div>
+        </div>
+      </div>
+    `);
+    setTimeout(() => document.getElementById("fb-email")?.focus(), 50);
+    return;
+  }
+
+  openModal(`
+    <div class="p-7 sm:p-8">
+      <div class="flex items-center justify-between mb-4">
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-wine-soft dark:bg-wine/30 text-wine dark:text-rose-200">Conselho Editorial</span>
+        <button onclick="closeModal()" class="text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 p-1">✕</button>
+      </div>
+      <h3 class="text-2xl font-semibold text-ink dark:text-white mb-2">Área da Direção</h3>
+      <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">Introduza o PIN editorial para aceder à gestão de submissões e ao editor visual.</p>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-stone-500 mb-1.5">PIN Editorial (Demo: 2026)</label>
+          <input id="pin-input" type="password" value="2026" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()" class="w-full px-4 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-lg tracking-widest font-mono focus:outline-none focus:border-wine">
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-500 hover:text-ink">Cancelar</button>
+          <button onclick="verifyPin()" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-wine hover:bg-wine-dark text-white transition-colors">Entrar</button>
+        </div>
+      </div>
+    </div>
+  `);
+  setTimeout(() => document.getElementById("pin-input")?.focus(), 50);
+}
+
+async function loginFirebaseDirection() {
+  const email = document.getElementById("fb-email")?.value.trim();
+  const pass = document.getElementById("fb-pass")?.value;
+  if (!email || !pass) { toast("Preencha o email e a palavra-passe.", "error"); return; }
+  const btn = document.getElementById("btn-fb-login");
+  if (btn) { btn.disabled = true; btn.textContent = "A autenticar..."; }
+  try {
+    const cred = await STATE.fb.au.signInWithEmailAndPassword(STATE.fb.auth, email, pass);
+    STATE.editorMode = true;
+    STATE.fb.userEmail = cred.user?.email || email;
+    closeModal();
+    await subscribeDirectionRealtime();
+    toast(`Sessão iniciada como ${STATE.fb.userEmail}`, "success");
+    navigate("direcao");
+  } catch (err) {
+    if (btn) { btn.disabled = false; btn.textContent = "Iniciar Sessão"; }
+    toast("Credenciais inválidas ou utilizador não autorizado.", "error");
+  }
+}
+
+function verifyPin() {
+  const val = document.getElementById("pin-input")?.value.trim();
+  if (val === STATE.config.pinDirecao || val === "2026") {
+    STATE.editorMode = true;
+    closeModal();
+    toast("Bem-vindo(a) ao Painel Editorial da Direção.", "success");
+    navigate("direcao");
+  } else {
+    toast("PIN incorreto. Utilize 2026 para demonstração.", "error");
+  }
+}
+
+function openModal(html, maxWidth = "max-w-lg") {
+  const root = document.getElementById("modal-root");
+  root.className = "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs overflow-y-auto";
+  root.innerHTML = `<div class="bg-white dark:bg-[#161514] border border-sand dark:border-stone-800 rounded-3xl shadow-floating w-full ${maxWidth} my-auto overflow-hidden" onclick="event.stopPropagation()">${html}</div>`;
+  root.onclick = closeModal;
+}
+
+function closeModal() {
+  const root = document.getElementById("modal-root");
+  root.classList.add("hidden");
+  root.classList.remove("flex");
+  root.innerHTML = "";
+}
+
+function copyText(text, label = "Texto") {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    toast(`${label} copiado para a área de transferência.`, "success");
+  } catch (e) {
+    toast("Não foi possível copiar automaticamente.", "error");
+  }
+  ta.remove();
+}
+
+function renderChrome() {
+  applyCMSToDOM();
+  const nav = STATE.cms.nav;
+  const navItems = [
+    { id: "home",        label: nav.home },
+    { id: "submeter",    label: nav.submeter },
+    { id: "consultar",   label: nav.consultar },
+    { id: "arquivo",     label: nav.arquivo },
+    { id: "regulamento", label: nav.regulamento },
+    ...(STATE.cms.customPages || []).map(p => ({ id: `page:${p.slug}`, label: p.title }))
+  ];
+  if (STATE.editorMode) navItems.push({ id: "direcao", label: "Painel Direção" });
+
+  const extLinksHtml = (STATE.cms.customNavLinks || []).map(l =>
+    `<a href="${esc(l.url)}" target="${l.newTab ? "_blank" : "_self"}" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-ink dark:hover:text-white transition-colors">${esc(l.label)}</a>`
+  ).join("");
+
+  document.getElementById("desktop-nav").innerHTML = navItems.map(t => {
+    const active = STATE.view === t.id;
+    return `<button onclick="navigate('${esc(t.id)}')" class="px-3 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all ${active
+      ? "bg-wine-soft dark:bg-wine/30 text-wine dark:text-rose-200 font-semibold"
+      : "text-stone-500 dark:text-stone-400 hover:text-ink dark:hover:text-white"}">${esc(t.label)}</button>`;
+  }).join("") + extLinksHtml;
+
+  const mobileNav = document.getElementById("mobile-nav");
+  mobileNav.classList.toggle("hidden", !STATE.mobileMenu);
+  mobileNav.innerHTML = navItems.map(t => {
+    const active = STATE.view === t.id;
+    return `<button onclick="navigate('${esc(t.id)}')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium ${active
+      ? "bg-wine text-white font-semibold"
+      : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}">${esc(t.label)}</button>`;
+  }).join("") + (STATE.cms.customNavLinks || []).map(l =>
+    `<a href="${esc(l.url)}" target="${l.newTab ? "_blank" : "_self"}" rel="noopener noreferrer" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800">${esc(l.label)} ↗</a>`
+  ).join("");
+
+  document.body.classList.toggle("cms-live-mode", Boolean(STATE.editorMode && STATE.liveEditMode));
+
+  const dirBtn = document.getElementById("btn-dir-access");
+  if (STATE.editorMode) {
+    dirBtn.className = "relative p-2.5 rounded-full bg-wine text-white border border-wine hover:bg-wine-dark transition-all";
+    dirBtn.title = "Terminar Sessão";
+    dirBtn.setAttribute("aria-label", "Terminar Sessão");
+    dirBtn.innerHTML = `<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>`;
+  } else {
+    dirBtn.className = "p-2.5 rounded-full border border-sand text-stone-600 hover:text-ink hover:border-stone-300 transition-all";
+    dirBtn.title = "Iniciar Sessão";
+    dirBtn.setAttribute("aria-label", "Iniciar Sessão");
+    dirBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>`;
+  }
+
+  const badge = document.getElementById("storage-badge");
+  if (badge) {
+    badge.innerHTML = STATE.fb.connected
+      ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Firebase Cloud (${esc(firebaseConfig.projectId)})`
+      : `<span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Modo Local`;
+  }
+}
+
+// ============================================================================
+// VISTA A: INÍCIO (MINIMALISTA, LINHAS LIMPAS E ESPAÇO EM BRANCO)
+// ============================================================================
+function renderHome() {
+  const cd = getCountdown();
+  const h = STATE.cms.home;
+
+  return `
+    <!-- Minimalist Hero Section -->
+    <section class="pb-16 sm:pb-24 border-b border-sand dark:border-stone-800/80">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-3 text-xs font-medium text-stone-500 dark:text-stone-400">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border ${cd.open ? "border-emerald-200 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 bg-emerald-50/50 dark:bg-emerald-950/30" : "border-rose-200 text-rose-700 bg-rose-50/50"}">
+              <span class="w-1.5 h-1.5 rounded-full ${cd.open ? "bg-emerald-500 animate-pulse" : "bg-rose-500"}"></span>
+              ${esc(cd.open ? h.badgeOpen : h.badgeClosed)}
+            </span>
+            <span>${esc(h.instTag)}</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-ink dark:text-white leading-[1.08] tracking-tight">
+            ${esc(h.heroTitlePrefix)} <span class="text-wine dark:text-gold italic font-normal">${esc(h.heroTitleHighlight)}</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-500 dark:text-stone-400 max-w-xl leading-relaxed font-normal">
+            ${esc(h.heroSubtitle)}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button onclick="navigate('submeter')" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-wine hover:bg-wine-dark text-white font-medium text-sm transition-all">
+              <span>${esc(h.ctaPrimary)}</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+            <button onclick="navigate('consultar')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-sand dark:border-stone-800 hover:border-stone-400 dark:hover:border-stone-600 text-ink dark:text-stone-200 font-medium text-sm transition-all">
+              <span>${esc(h.ctaSecondary)}</span>
+            </button>
+            <button onclick="navigate('arquivo')" class="px-4 py-3.5 text-sm font-medium text-stone-500 dark:text-stone-400 hover:text-wine dark:hover:text-gold transition-colors">
+              Explorar Arquivo
+            </button>
+            ${renderCustomButtonsList(STATE.cms.heroCustomButtons || [])}
+          </div>
+        </div>
+
+        <!-- Clean Editorial Edition & Deadline Card -->
+        <div class="lg:col-span-5 lg:pt-2">
+          <div class="rounded-3xl bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 p-7 sm:p-9 shadow-subtle space-y-7">
+            <div class="space-y-2 pb-6 border-b border-sand dark:border-stone-800">
+              <div class="text-[11px] font-semibold uppercase tracking-widest text-gold">Chamada em Curso</div>
+              <div class="font-editorial text-lg sm:text-xl font-medium text-ink dark:text-stone-100 leading-snug">${esc(STATE.config.edicao)}</div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-stone-400 uppercase tracking-wider font-medium">Data Limite</span>
+                <span class="font-medium text-ink dark:text-stone-200">${fmtDate(STATE.config.prazo)}</span>
+              </div>
+
+              ${cd.open ? `
+                <div class="grid grid-cols-3 divide-x divide-sand dark:divide-stone-800 border border-sand dark:border-stone-800 rounded-2xl py-4 text-center bg-alabaster/60 dark:bg-stone-900/40">
+                  <div>
+                    <div class="font-editorial text-2xl sm:text-3xl font-semibold text-ink dark:text-white">${cd.days}</div>
+                    <div class="text-[10px] uppercase tracking-widest text-stone-400 mt-1">Dias</div>
+                  </div>
+                  <div>
+                    <div class="font-editorial text-2xl sm:text-3xl font-semibold text-ink dark:text-white">${String(cd.hours).padStart(2, "0")}</div>
+                    <div class="text-[10px] uppercase tracking-widest text-stone-400 mt-1">Horas</div>
+                  </div>
+                  <div>
+                    <div class="font-editorial text-2xl sm:text-3xl font-semibold text-wine dark:text-gold">${String(cd.mins).padStart(2, "0")}</div>
+                    <div class="text-[10px] uppercase tracking-widest text-stone-400 mt-1">Minutos</div>
+                  </div>
+                </div>
+              ` : `
+                <div class="rounded-2xl p-4 text-center border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/40">
+                  <div class="font-editorial text-base font-medium text-ink dark:text-white">Receção Temporariamente Encerrada</div>
+                  <p class="text-xs text-stone-500 mt-1">Consulte o arquivo ou acompanhe os artigos em revisão.</p>
+                </div>
+              `}
+            </div>
+
+            <div class="pt-2 flex items-center justify-between text-xs text-stone-500">
+              <span>Normas de citação e extensão</span>
+              <button onclick="navigate('regulamento')" class="font-medium text-wine dark:text-gold hover:underline">Ver regulamento →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Process — Clean Architectural Timeline -->
+    <section class="py-16 sm:py-24 border-b border-sand dark:border-stone-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${esc(h.flowEyebrow)}</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-ink dark:text-white mt-1.5">${esc(h.flowTitle)}</h2>
+        </div>
+        <button onclick="navigate('regulamento')" class="text-xs font-medium text-stone-500 hover:text-wine dark:hover:text-gold transition-colors">Ler normas completas →</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+        ${h.etapas.map(e => `
+          <div class="pt-5 border-t border-sand dark:border-stone-800 space-y-2.5 group">
+            <span class="font-mono text-xs font-medium text-gold">${esc(e.num)}</span>
+            <h3 class="text-base font-semibold text-ink dark:text-white group-hover:text-wine dark:group-hover:text-gold transition-colors">${esc(e.title)}</h3>
+            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">${esc(e.desc)}</p>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <!-- Checklist & Quick Status Lookup -->
+    <section class="pt-16 sm:pt-24 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-wine dark:text-gold">${esc(h.checklistEyebrow)}</span>
+          <h2 class="text-2xl font-semibold text-ink dark:text-white mt-1.5">${esc(h.checklistTitle)}</h2>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">${esc(h.checklistSubtitle)}</p>
+        </div>
+
+        <div class="divide-y divide-sand dark:divide-stone-800/80 border-y border-sand dark:border-stone-800/80" id="home-checklist">
+          ${h.checklistItems.map(item => `
+            <label class="flex items-start gap-3.5 py-4 cursor-pointer group">
+              <input type="checkbox" class="mt-0.5 w-4 h-4 rounded border-stone-300 accent-wine">
+              <span class="text-sm text-stone-600 dark:text-stone-300 group-hover:text-ink dark:group-hover:text-white transition-colors">${esc(item)}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 p-7 sm:p-8 shadow-subtle space-y-5">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${esc(h.quickEyebrow)}</span>
+            <h2 class="text-2xl font-semibold text-ink dark:text-white mt-1.5">${esc(h.quickTitle)}</h2>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed">${esc(h.quickSubtitle)}</p>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <input id="home-quick-lookup" type="text" placeholder="Ex.: NEH-2026-M38P2 ou email@edu.ulisboa.pt" onkeydown="if(event.key==='Enter') quickLookupFromHome()" class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine dark:focus:border-gold transition-colors">
+            <button onclick="quickLookupFromHome()" class="w-full py-3 rounded-full bg-ink dark:bg-stone-100 text-white dark:text-ink font-medium text-sm hover:opacity-90 transition-opacity">
+              Consultar Parecer e Estado
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    ${renderDynamicBlocksForPage('home')}
+  `;
+}
+
+function quickLookupFromHome() {
+  const val = document.getElementById("home-quick-lookup")?.value.trim();
+  if (!val) { toast("Introduza um código de registo ou email.", "error"); return; }
+  STATE.lookupQuery = val;
+  navigate("consultar");
+  performLookup();
+}
+
+// ============================================================================
+// VISTA B: SUBMETER ARTIGO
+// ============================================================================
+function renderSubmeter() {
+  const cSub = STATE.cms.submeter;
+  if (STATE.receipt) {
+    const r = STATE.receipt;
+    return `
+      <div class="max-w-2xl mx-auto bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-8 sm:p-12 shadow-subtle text-center">
+        <div class="w-14 h-14 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto mb-6 border border-emerald-200 dark:border-emerald-800">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">Comprovativo Oficial de Submissão</span>
+        <h2 class="text-3xl font-semibold text-ink dark:text-white mt-2 mb-2">Artigo registado com sucesso</h2>
+        <p class="text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto">Guarde o código abaixo para acompanhar a avaliação do artigo e submeter eventuais revisões.</p>
+
+        <div class="my-8 p-5 rounded-2xl bg-alabaster dark:bg-stone-900 border border-sand dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-left">
+            <div class="text-[10px] uppercase tracking-widest text-stone-400 font-semibold">Código de Registo Único</div>
+            <div class="font-mono text-2xl font-semibold text-wine dark:text-gold tracking-wider mt-0.5">${esc(r.numero)}</div>
+          </div>
+          <button onclick="copyText('${esc(r.numero)}', 'Código de registo')" class="px-4 py-2 rounded-full bg-white dark:bg-stone-800 border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine transition-colors">
+            Copiar Código
+          </button>
+        </div>
+
+        <div class="text-left rounded-2xl p-5 border border-sand dark:border-stone-800 space-y-2.5 text-sm mb-8">
+          <div><span class="text-stone-400">Título:</span> <strong class="text-ink dark:text-white font-medium">${esc(r.titulo)}</strong></div>
+          <div><span class="text-stone-400">Autor(es):</span> ${esc(r.autores.map(a => a.nome).join(", "))}</div>
+          <div><span class="text-stone-400">Área / Tipologia:</span> ${esc(r.area)} · ${esc(r.tipologia)}</div>
+          <div><span class="text-stone-400">Data de registo:</span> ${fmtDateTime(r.criado)}</div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="downloadReceiptTxt()" class="px-6 py-3 rounded-full bg-wine hover:bg-wine-dark text-white font-medium text-sm transition-colors">
+            Descarregar Recibo (.TXT)
+          </button>
+          <button onclick="STATE.lookupQuery='${esc(r.numero)}'; STATE.receipt=null; navigate('consultar'); performLookup();" class="px-5 py-3 rounded-full border border-sand dark:border-stone-700 font-medium text-sm hover:border-wine transition-colors">
+            Acompanhar Candidatura
+          </button>
+          <button onclick="STATE.receipt=null; render();" class="px-4 py-3 text-sm text-stone-500 hover:text-ink dark:hover:text-white">
+            Nova Submissão
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (!getCountdown().open) {
+    return `
+      <div class="max-w-xl mx-auto bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-10 text-center shadow-subtle">
+        <h2 class="text-2xl font-semibold text-wine dark:text-gold mb-2">${esc(cSub.closedTitle)}</h2>
+        <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">${esc(cSub.closedDesc)}</p>
+        <button onclick="navigate('arquivo')" class="px-6 py-2.5 rounded-full bg-wine text-white text-sm font-medium">Explorar Arquivo Digital</button>
+      </div>
+    `;
+  }
+
+  const steps = [
+    { n: 1, title: "Identificação", sub: "Autores e enquadramento" },
+    { n: 2, title: "Conteúdo", sub: "Resumo e palavras-chave" },
+    { n: 3, title: "Manuscrito", sub: "Link e partilha" },
+    { n: 4, title: "Revisão", sub: "Conferência final" }
+  ];
+
+  const f = STATE.form;
+  const wc = countWords(f.resumo);
+  const wcPercent = Math.min(100, Math.round((wc / 250) * 100));
+
+  let stepContent = "";
+
+  if (STATE.step === 1) {
+    stepContent = `
+      <div class="space-y-6">
+        <div>
+          <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Título do Artigo *</label>
+          <input type="text" value="${esc(f.titulo)}" oninput="updateForm('titulo', this.value)" placeholder="Ex.: A Circulação de Livros Proibidos nos Portos Atlânticos..." class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine dark:focus:border-gold">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Subtítulo (Opcional)</label>
+          <input type="text" value="${esc(f.subtitulo)}" oninput="updateForm('subtitulo', this.value)" placeholder="Ex.: Censura, redes mercantis e leitores clandestinos (1768–1792)" class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine dark:focus:border-gold">
+        </div>
+
+        <div class="p-5 rounded-2xl bg-alabaster/70 dark:bg-stone-900/40 border border-sand dark:border-stone-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-wine dark:text-gold">Autor(es) &amp; Afiliação Institucional *</span>
+              <p class="text-xs text-stone-400 mt-0.5">Estes dados constarão na ficha técnica da publicação.</p>
+            </div>
+            <button type="button" onclick="addAuthor()" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-stone-800 border border-sand dark:border-stone-700 text-xs font-medium text-wine dark:text-gold hover:border-wine transition-colors">
+              + Adicionar Coautor
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${f.autores.map((au, idx) => `
+              <div class="p-4 rounded-xl bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 grid sm:grid-cols-12 gap-3 items-end">
+                <div class="sm:col-span-5">
+                  <label class="block text-[11px] text-stone-400 mb-1">Nome Completo ${idx === 0 ? "(Principal)*" : ""}</label>
+                  <input type="text" value="${esc(au.nome)}" oninput="updateAuthor(${idx}, 'nome', this.value)" placeholder="Nome académico" class="w-full px-3 py-2 rounded-lg border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-sm">
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-[11px] text-stone-400 mb-1">Afiliação / Faculdade</label>
+                  <input type="text" value="${esc(au.afiliacao)}" oninput="updateAuthor(${idx}, 'afiliacao', this.value)" placeholder="FLUL — ULisboa" class="w-full px-3 py-2 rounded-lg border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-sm">
+                </div>
+                <div class="sm:col-span-3 flex items-center gap-2">
+                  <div class="flex-1">
+                    <label class="block text-[11px] text-stone-400 mb-1">ORCID (Opcional)</label>
+                    <input type="text" value="${esc(au.orcid)}" oninput="updateAuthor(${idx}, 'orcid', this.value)" placeholder="0000-0002-..." class="w-full px-3 py-2 rounded-lg border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs font-mono">
+                  </div>
+                  ${idx > 0 ? `<button type="button" onclick="removeAuthor(${idx})" title="Remover" class="p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg">✕</button>` : ""}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Email de Contacto Principal *</label>
+            <input type="email" value="${esc(f.email)}" oninput="updateForm('email', this.value)" placeholder="nome@edu.ulisboa.pt" class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Ciclo de Estudos *</label>
+            <select onchange="updateForm('ciclo', this.value)" class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine">
+              ${CICLOS.map(c => `<option value="${c}" ${f.ciclo === c ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Área Temática *</label>
+            <select onchange="updateForm('area', this.value)" class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine">
+              ${AREAS.map(a => `<option value="${a}" ${f.area === a ? "selected" : ""}>${a}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Tipologia do Trabalho *</label>
+            <select onchange="updateForm('tipologia', this.value)" class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine">
+              ${TIPOLOGIAS.map(t => `<option value="${t}" ${f.tipologia === t ? "selected" : ""}>${t}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Orientador(a) (Opcional)</label>
+            <input type="text" value="${esc(f.orientador)}" oninput="updateForm('orientador', this.value)" placeholder="Prof. Doutor(a)..." class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine">
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (STATE.step === 2) {
+    stepContent = `
+      <div class="space-y-6">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-medium text-stone-600 dark:text-stone-300">Resumo em Português * (Máx. 250 palavras)</label>
+            <span id="wc-label" class="text-xs font-medium ${wc > 250 ? "text-rose-600" : wc >= 100 ? "text-emerald-600" : "text-stone-400"}">${wc} / 250 palavras</span>
+          </div>
+          <textarea rows="6" oninput="updateResumo(this.value)" placeholder="Apresente o objeto de estudo, a problemática histórica, as fontes mobilizadas e as principais conclusões..." class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm leading-relaxed focus:outline-none focus:border-wine">${esc(f.resumo)}</textarea>
+          <div class="w-full h-1 bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden mt-2">
+            <div id="wc-bar" class="h-full transition-all duration-200 ${wc > 250 ? "bg-rose-600" : "bg-wine dark:bg-gold"}" style="width: ${wcPercent}%"></div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Abstract em Inglês (Recomendado)</label>
+          <textarea rows="4" oninput="updateForm('abstractEn', this.value)" placeholder="English abstract of the paper..." class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm leading-relaxed focus:outline-none focus:border-wine">${esc(f.abstractEn)}</textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Palavras-Chave * (3 a 6 termos — prima Enter ou vírgula)</label>
+          <div class="p-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 flex flex-wrap items-center gap-2">
+            ${f.keywords.map((kw, idx) => `
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wine-soft dark:bg-wine/30 text-wine dark:text-rose-200 text-xs font-medium">
+                ${esc(kw)}
+                <button type="button" onclick="removeKeyword(${idx})" class="hover:text-rose-900 dark:hover:text-white">×</button>
+              </span>
+            `).join("")}
+            <input id="kw-input" type="text" value="${esc(f.kwInput)}" onkeydown="handleKeywordKey(event)" oninput="STATE.form.kwInput=this.value" placeholder="${f.keywords.length < 6 ? "Escreva e prima Enter..." : "Limite atingido"}" ${f.keywords.length >= 6 ? "disabled" : ""} class="flex-1 min-w-[160px] bg-transparent text-sm focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Balizas Cronológicas / Época</label>
+            <input type="text" value="${esc(f.cronologia)}" oninput="updateForm('cronologia', this.value)" placeholder="Ex.: Século XVIII (1755–1777)" class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">Nota à Direção (Opcional)</label>
+            <input type="text" value="${esc(f.notaEditores)}" oninput="updateForm('notaEditores', this.value)" placeholder="Informações sobre imagens, tabelas ou apoios..." class="w-full px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm">
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (STATE.step === 3) {
+    const linkVal = (f.fileLink || f.fileUrl || "").trim();
+    const isValidUrl = /^https?:\/\/.+/i.test(linkVal);
+    stepContent = `
+      <div class="space-y-6">
+        <div class="p-6 rounded-2xl bg-alabaster/70 dark:bg-stone-900/40 border border-sand dark:border-stone-800 space-y-4">
+          <div>
+            <label for="manuscript-link" class="block text-xs font-semibold text-ink dark:text-white">Link Partilhado do Manuscrito *</label>
+            <p class="text-xs text-stone-500 mt-1">Cole a ligação para o documento no <strong>Google Drive, OneDrive, Dropbox ou iCloud</strong> (formato DOCX ou PDF).</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="manuscript-link" type="url" value="${esc(linkVal)}" oninput="handleLinkInput(this.value)" placeholder="https://drive.google.com/file/d/... ou https://docs.google.com/document/d/..." class="flex-1 px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-white dark:bg-[#141312] text-sm focus:outline-none focus:border-wine">
+            ${isValidUrl ? `
+              <a href="${esc(linkVal)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-sand dark:border-stone-700 bg-white dark:bg-stone-800 text-xs font-medium text-wine dark:text-gold hover:border-wine transition-colors shrink-0">
+                <span>Testar Link</span>
+                <span>↗</span>
+              </a>
+            ` : ""}
+          </div>
+
+          <div id="link-status-box">
+            ${linkVal ? (isValidUrl ? `
+              <div class="text-xs font-medium text-emerald-700 dark:text-emerald-400">✓ Link válido associado ao manuscrito</div>
+            ` : `
+              <div class="text-xs font-medium text-rose-600 dark:text-rose-400">O endereço deve começar por https:// ou http://</div>
+            `) : `
+              <p class="text-xs text-stone-400">Configure as definições de partilha como <strong>«Qualquer pessoa com o link pode ver»</strong>.</p>
+            `}
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="text-xs font-semibold text-ink dark:text-white">Verificação de Formatação &amp; Acesso</div>
+          ${[
+            "O documento inclui a identificação completa do(s) autor(es) e respetiva afiliação institucional.",
+            "Ativei a permissão de leitura («Qualquer pessoa com o link») para acesso da Comissão Editorial."
+          ].map((label, i) => `
+            <label class="flex items-start gap-3 p-4 rounded-xl border border-sand dark:border-stone-800 cursor-pointer hover:border-stone-300 dark:hover:border-stone-700 transition-colors">
+              <input type="checkbox" ${f.anonChecks[i] ? "checked" : ""} onchange="toggleAnonCheck(${i}, this.checked)" class="mt-0.5 w-4 h-4 accent-wine rounded">
+              <span class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">${label}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  } else if (STATE.step === 4) {
+    stepContent = `
+      <div class="space-y-6">
+        <div class="p-6 rounded-2xl bg-alabaster/70 dark:bg-stone-900/50 border border-sand dark:border-stone-800 space-y-4">
+          <div class="flex items-center justify-between border-b border-sand dark:border-stone-800 pb-3">
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">Conferência Pré-Envio</span>
+            <button type="button" onclick="STATE.step=1; render();" class="text-xs font-medium text-wine dark:text-gold hover:underline">Editar dados</button>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold text-ink dark:text-white">${esc(f.titulo)}</h3>
+            ${f.subtitulo ? `<p class="text-sm text-stone-500 italic mt-0.5">${esc(f.subtitulo)}</p>` : ""}
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div><span class="text-stone-400">Autor(es):</span> <strong>${esc(f.autores.map(a => `${a.nome} (${a.afiliacao})`).join("; "))}</strong></div>
+            <div><span class="text-stone-400">Email:</span> <strong>${esc(f.email)}</strong></div>
+            <div><span class="text-stone-400">Área / Tipologia:</span> <strong>${esc(f.area)} · ${esc(f.tipologia)}</strong></div>
+            <div><span class="text-stone-400">Ciclo:</span> <strong>${esc(f.ciclo)}${f.cronologia ? ` · ${esc(f.cronologia)}` : ""}</strong></div>
+            <div class="sm:col-span-2 break-all"><span class="text-stone-400">Manuscrito:</span> <a href="${esc(f.fileLink || f.fileUrl)}" target="_blank" rel="noopener noreferrer" class="font-medium text-wine dark:text-gold underline">${esc(f.fileLink || f.fileUrl || "Link partilhado")}</a></div>
+          </div>
+
+          <div class="pt-3 border-t border-sand dark:border-stone-800">
+            <div class="text-xs text-stone-400 mb-1">Resumo (${countWords(f.resumo)} palavras):</div>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${esc(f.resumo)}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${f.keywords.map(k => `<span class="px-2.5 py-0.5 rounded-full bg-white dark:bg-stone-800 border border-sand dark:border-stone-700 text-xs">${esc(k)}</span>`).join("")}
+          </div>
+        </div>
+
+        <label class="flex items-start gap-3 p-4 rounded-2xl bg-wine-soft dark:bg-wine/20 border border-wine/15 cursor-pointer">
+          <input type="checkbox" ${f.declaracaoOriginalidade ? "checked" : ""} onchange="updateForm('declaracaoOriginalidade', this.checked)" class="mt-0.5 w-4 h-4 accent-wine rounded">
+          <span class="text-xs sm:text-sm text-ink dark:text-stone-200 leading-relaxed">
+            ${esc(cSub.declaration)}
+          </span>
+        </label>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="max-w-3xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${esc(cSub.eyebrow)}</span>
+          <h1 class="text-3xl font-semibold text-ink dark:text-white mt-1">${esc(cSub.title)}</h1>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span id="draft-indicator" class="text-stone-400">${STATE.draftSavedAt ? `Guardado às ${STATE.draftSavedAt}` : "Guardamento automático"}</span>
+          <button type="button" onclick="clearDraft()" class="text-stone-400 hover:text-rose-600 underline">Limpar</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-3 mb-8">
+        ${steps.map(s => {
+          const active = STATE.step === s.n;
+          const done = STATE.step > s.n;
+          return `
+            <div class="pt-3 border-t-2 transition-colors ${active
+              ? "border-wine dark:border-gold"
+              : done
+                ? "border-emerald-600"
+                : "border-sand dark:border-stone-800 opacity-60"}">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-semibold ${active ? "text-wine dark:text-gold" : done ? "text-emerald-600" : "text-stone-400"}">0${s.n}</span>
+                <span class="text-xs font-semibold text-ink dark:text-white truncate">${s.title}</span>
+              </div>
+              <p class="text-[11px] text-stone-400 mt-0.5 hidden sm:block">${s.sub}</p>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 sm:p-10 shadow-subtle">
+        ${stepContent}
+
+        <div class="flex items-center justify-between pt-8 mt-8 border-t border-sand dark:border-stone-800">
+          ${STATE.step > 1
+            ? `<button type="button" onclick="STATE.step--; render();" class="px-5 py-2.5 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine transition-colors">← Anterior</button>`
+            : `<div></div>`}
+
+          ${STATE.step < 4
+            ? `<button type="button" onclick="nextStep()" class="px-7 py-3 rounded-full bg-wine hover:bg-wine-dark text-white text-xs font-medium transition-colors">Continuar →</button>`
+            : `<button type="button" onclick="submitArticle()" ${STATE.busy ? "disabled" : ""} class="px-7 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium transition-colors">${STATE.busy ? "A enviar..." : "Confirmar e Submeter ✓"}</button>`}
+        </div>
+      </div>
+      ${renderDynamicBlocksForPage('submeter')}
+    </div>
+  `;
+}
+
+function updateForm(key, val) { STATE.form[key] = val; saveDraft(); }
+
+function updateResumo(val) {
+  STATE.form.resumo = val;
+  saveDraft();
+  const wc = countWords(val);
+  const lbl = document.getElementById("wc-label");
+  const bar = document.getElementById("wc-bar");
+  if (lbl) {
+    lbl.textContent = `${wc} / 250 palavras`;
+    lbl.className = `text-xs font-medium ${wc > 250 ? "text-rose-600" : wc >= 100 ? "text-emerald-600" : "text-stone-400"}`;
+  }
+  if (bar) {
+    bar.style.width = `${Math.min(100, Math.round((wc / 250) * 100))}%`;
+    bar.className = `h-full transition-all duration-200 ${wc > 250 ? "bg-rose-600" : "bg-wine dark:bg-gold"}`;
+  }
+}
+
+function addAuthor() {
+  if (STATE.form.autores.length >= 5) { toast("Máximo de 5 autores por artigo.", "info"); return; }
+  STATE.form.autores.push({ nome: "", afiliacao: "FLUL — Universidade de Lisboa", orcid: "" });
+  saveDraft();
+  render();
+}
+
+function removeAuthor(idx) { STATE.form.autores.splice(idx, 1); saveDraft(); render(); }
+function updateAuthor(idx, field, val) { STATE.form.autores[idx][field] = val; saveDraft(); }
+
+function handleKeywordKey(e) {
+  if (e.key === "Enter" || e.key === ",") {
+    e.preventDefault();
+    const raw = e.target.value.replace(/,/g, "").trim();
+    if (raw && STATE.form.keywords.length < 6 && !STATE.form.keywords.includes(raw)) {
+      STATE.form.keywords.push(raw);
+      STATE.form.kwInput = "";
+      saveDraft();
+      render();
+      setTimeout(() => document.getElementById("kw-input")?.focus(), 20);
+    }
+  }
+}
+
+function removeKeyword(idx) { STATE.form.keywords.splice(idx, 1); saveDraft(); render(); }
+
+function handleLinkInput(val) {
+  const clean = val.trim();
+  STATE.form.fileLink = clean;
+  STATE.form.fileUrl = clean;
+  STATE.form.fileName = clean ? "Link partilhado" : "";
+  saveDraft();
+  const box = document.getElementById("link-status-box");
+  if (box) {
+    const isValidUrl = /^https?:\/\/.+/i.test(clean);
+    if (!clean) {
+      box.innerHTML = `<p class="text-xs text-stone-400">Configure as definições de partilha como <strong>«Qualquer pessoa com o link pode ver»</strong>.</p>`;
+    } else if (isValidUrl) {
+      box.innerHTML = `<div class="text-xs font-medium text-emerald-700 dark:text-emerald-400">✓ Link válido associado ao manuscrito</div>`;
+    } else {
+      box.innerHTML = `<div class="text-xs font-medium text-rose-600 dark:text-rose-400">O endereço deve começar por https:// ou http://</div>`;
+    }
+  }
+}
+
+function toggleAnonCheck(idx, checked) { STATE.form.anonChecks[idx] = checked; saveDraft(); }
+
+function nextStep() {
+  const f = STATE.form;
+  if (STATE.step === 1) {
+    if (!f.titulo.trim() || f.titulo.trim().length < 8) { toast("Indique um título completo para o artigo.", "error"); return; }
+    if (!f.autores[0]?.nome.trim()) { toast("Indique o nome do autor principal.", "error"); return; }
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) { toast("Indique um endereço de email válido.", "error"); return; }
+  } else if (STATE.step === 2) {
+    const wc = countWords(f.resumo);
+    if (wc < 30) { toast("O resumo deve ter pelo menos 30 palavras.", "error"); return; }
+    if (wc > 250) { toast("O resumo excede o limite máximo de 250 palavras.", "error"); return; }
+    if (f.keywords.length < 3) { toast("Adicione entre 3 a 6 palavras-chave.", "error"); return; }
+  } else if (STATE.step === 3) {
+    const linkVal = (f.fileLink || f.fileUrl || "").trim();
+    if (!linkVal || !/^https?:\/\/.+/i.test(linkVal)) { toast("Introduza um link partilhado válido (https://).", "error"); return; }
+    if (!f.anonChecks.slice(0, 2).every(Boolean)) { toast("Confirme os dois requisitos de formatação e acesso.", "error"); return; }
+  }
+  STATE.step++;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function submitArticle() {
+  if (!STATE.form.declaracaoOriginalidade) { toast("Assinale a declaração de originalidade académica.", "error"); return; }
+  STATE.busy = true;
+  render();
+
+  const f = STATE.form;
+  const numero = genCode();
+  const now = Date.now();
+  const sharedLink = (f.fileLink || f.fileUrl || "").trim();
+
+  const newSub = {
+    numero,
+    titulo: f.titulo.trim(),
+    subtitulo: f.subtitulo.trim(),
+    autores: f.autores.filter(a => a.nome.trim()),
+    email: f.email.trim().toLowerCase(),
+    ciclo: f.ciclo,
+    area: f.area,
+    tipologia: f.tipologia,
+    orientador: f.orientador.trim(),
+    cronologia: f.cronologia.trim(),
+    resumo: f.resumo.trim(),
+    abstractEn: f.abstractEn.trim(),
+    keywords: [...f.keywords],
+    notaEditores: f.notaEditores.trim(),
+    fileName: "Link partilhado",
+    fileSize: "",
+    fileUrl: sharedLink,
+    fileLink: sharedLink,
+    criado: now,
+    edicao: STATE.config.edicao,
+    paginas: ""
+  };
+
+  const newRev = {
+    status: "recebido",
+    revisores: [],
+    scores: { originalidade: 0, metodologia: 0, fontes: 0, clareza: 0 },
+    comment: "",
+    internalNote: "",
+    hist: [{ s: "recebido", t: now, note: "Submissão registada na plataforma NEH · FLUL." }]
+  };
+
+  if (STATE.fb.connected && STATE.fb.db) {
+    try {
+      const { doc, setDoc } = STATE.fb.fs;
+      await setDoc(doc(STATE.fb.db, "candidaturas", numero), newSub);
+      await setDoc(doc(STATE.fb.db, "reviews", numero), newRev);
+    } catch (e) {
+      toast("Erro ao gravar no Firestore.", "error");
+    }
+  }
+
+  STATE.submissions.unshift(newSub);
+  STATE.reviews[numero] = newRev;
+  persistAll();
+  rememberMyCode(numero);
+
+  SAFE_STORE.remove("neh_draft_v2");
+  STATE.receipt = newSub;
+  STATE.busy = false;
+  STATE.step = 1;
+  STATE.form = {
+    titulo: "", subtitulo: "",
+    autores: [{ nome: "", afiliacao: "FLUL — Universidade de Lisboa", orcid: "" }],
+    email: "", ciclo: "Mestrado", area: "História Moderna", tipologia: "Artigo Científico",
+    orientador: "", resumo: "", abstractEn: "", keywords: [], kwInput: "",
+    cronologia: "", notaEditores: "", fileLink: "", fileName: "", fileSize: "", fileUrl: "",
+    anonChecks: [false, false], declaracaoOriginalidade: false
+  };
+
+  toast(`Submissão ${numero} registada com sucesso!`, "success");
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function downloadReceiptTxt() {
+  const r = STATE.receipt;
+  if (!r) return;
+  const content = [
+    "================================================================",
+    `${STATE.cms.brand.footerInst.toUpperCase()} (${STATE.cms.brand.footerBrand})`,
+    "COMPROVATIVO OFICIAL DE SUBMISSÃO DE ARTIGO CIENTÍFICO",
+    "================================================================",
+    `Código de Registo: ${r.numero}`,
+    `Data e Hora:       ${fmtDateTime(r.criado)}`,
+    `Edição:            ${r.edicao}`,
+    `Título:            ${r.titulo}`,
+    `Autor(es):         ${r.autores.map(a => `${a.nome} (${a.afiliacao})`).join("; ")}`,
+    `Email de Contacto: ${r.email}`,
+    `Área Temática:     ${r.area}`,
+    `Tipologia:         ${r.tipologia}`,
+    `Link do Artigo:    ${r.fileUrl || r.fileLink || "—"}`,
+    "================================================================"
+  ].join("\n");
+
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Recibo_${r.numero}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ============================================================================
+// VISTA C: CONSULTAR CANDIDATURA
+// ============================================================================
+function renderConsultar() {
+  const cCons = STATE.cms.consultar;
+  const myCodes = getMyCodes();
+
+  return `
+    <div class="max-w-3xl mx-auto space-y-8">
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-7 sm:p-10 shadow-subtle">
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${esc(cCons.eyebrow)}</span>
+        <h1 class="text-3xl font-semibold text-ink dark:text-white mt-1.5 mb-2">${esc(cCons.title)}</h1>
+        <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">${esc(cCons.subtitle)}</p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="lookup-input" type="text" value="${esc(STATE.lookupQuery)}" oninput="STATE.lookupQuery=this.value" onkeydown="if(event.key==='Enter') performLookup()" placeholder="Ex.: NEH-2026-M38P2 ou email@edu.ulisboa.pt" class="flex-1 px-4 py-3 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-sm focus:outline-none focus:border-wine">
+          <button onclick="performLookup()" class="px-6 py-3 rounded-full bg-wine hover:bg-wine-dark text-white font-medium text-sm transition-colors shrink-0">
+            ${STATE.lookupLoading ? "A pesquisar..." : "Pesquisar"}
+          </button>
+        </div>
+
+        ${myCodes.length ? `
+          <div class="mt-5 pt-4 border-t border-sand dark:border-stone-800 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-stone-400">Submissões recentes:</span>
+            ${myCodes.map(c => `
+              <button onclick="STATE.lookupQuery='${esc(c)}'; performLookup();" class="px-3 py-1 rounded-full bg-alabaster dark:bg-stone-900 border border-sand dark:border-stone-800 font-mono text-wine dark:text-gold hover:border-wine transition-colors">${esc(c)}</button>
+            `).join("")}
+          </div>
+        ` : ""}
+      </div>
+
+      ${STATE.lookupResults === null ? "" : STATE.lookupResults.length === 0 ? `
+        <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-12 text-center shadow-subtle">
+          <p class="text-stone-600 dark:text-stone-300 font-medium text-sm">Não foi encontrada nenhuma candidatura correspondente a <strong>"${esc(STATE.lookupQuery)}"</strong>.</p>
+          <p class="text-xs text-stone-400 mt-1">Verifique o código de registo ou o endereço de email utilizado.</p>
+        </div>
+      ` : STATE.lookupResults.map(sub => renderCandidateDetailCard(sub)).join("")}
+      ${renderDynamicBlocksForPage('consultar')}
+    </div>
+  `;
+}
+
+async function performLookup() {
+  const raw = STATE.lookupQuery.trim();
+  const q = raw.toLowerCase();
+  if (!q) { STATE.lookupResults = null; render(); return; }
+
+  if (STATE.fb.connected && STATE.fb.db) {
+    STATE.lookupLoading = true;
+    render();
+    try {
+      const { doc, getDoc, collection, query, where, getDocs } = STATE.fb.fs;
+      const found = [];
+      if (/^neh-\d{4}-[a-z0-9]{5}$/i.test(raw)) {
+        const codeUpper = raw.toUpperCase();
+        const snap = await getDoc(doc(STATE.fb.db, "candidaturas", codeUpper));
+        if (snap.exists()) {
+          found.push(snap.data());
+          const revSnap = await getDoc(doc(STATE.fb.db, "reviews", codeUpper));
+          if (revSnap.exists()) STATE.reviews[codeUpper] = revSnap.data();
+        }
+      } else if (q.includes("@")) {
+        const qEmail = query(collection(STATE.fb.db, "candidaturas"), where("email", "==", q));
+        const qs = await getDocs(qEmail);
+        for (const d of qs.docs) {
+          const item = d.data();
+          found.push(item);
+          const revSnap = await getDoc(doc(STATE.fb.db, "reviews", item.numero));
+          if (revSnap.exists()) STATE.reviews[item.numero] = revSnap.data();
+        }
+      }
+      STATE.lookupLoading = false;
+      STATE.lookupResults = found;
+      render();
+      return;
+    } catch (e) {
+      STATE.lookupLoading = false;
+    }
+  }
+
+  STATE.lookupResults = STATE.submissions.filter(s =>
+    s.numero.toLowerCase() === q ||
+    s.email.toLowerCase() === q ||
+    s.autores.some(a => a.nome.toLowerCase().includes(q) && q.length >= 5)
+  );
+  render();
+}
+
+function renderCandidateDetailCard(sub) {
+  const rev = getReview(sub.numero);
+  const st = STATUS_META[rev.status] || STATUS_META.recebido;
+  const orderMap = { recebido: 0, revisao: 1, revisoes: 2, revista: 2, aceite: 3, rejeitado: 3 };
+  const curIdx = orderMap[rev.status] ?? 0;
+
+  const progressSteps = ["Recebido", "Em Revisão", "Revisões", rev.status === "rejeitado" ? "Não Aceite" : "Decisão Final"];
+  const hasScores = rev.scores && Object.values(rev.scores).some(v => v > 0);
+  const avgScore = hasScores ? (Object.values(rev.scores).reduce((a, b) => a + b, 0) / 4).toFixed(1) : null;
+
+  return `
+    <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-7 sm:p-9 shadow-subtle space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-sand dark:border-stone-800 pb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-alabaster dark:bg-stone-800 border border-sand dark:border-stone-700 text-wine dark:text-gold">${esc(sub.numero)}</span>
+            <span class="text-xs text-stone-400">${esc(sub.area)} · ${esc(sub.tipologia)}</span>
+          </div>
+          <h2 class="text-2xl font-semibold text-ink dark:text-white leading-snug">${esc(sub.titulo)}</h2>
+          <p class="text-xs text-stone-400 mt-1">Submetido a ${fmtDate(sub.criado)} · ${esc(sub.autores.map(a => a.nome).join(", "))}</p>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border shrink-0 ${st.badge}">
+          <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+          ${st.label}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-3">
+        ${progressSteps.map((label, i) => {
+          let cls = "border-sand dark:border-stone-800 text-stone-400";
+          if (i < curIdx) cls = "border-gold/60 text-gold font-medium";
+          if (i === curIdx) {
+            if (rev.status === "aceite") cls = "border-emerald-500 text-emerald-700 dark:text-emerald-300 font-semibold";
+            else if (rev.status === "rejeitado") cls = "border-rose-500 text-rose-700 dark:text-rose-300 font-semibold";
+            else cls = "border-wine dark:border-gold text-wine dark:text-gold font-semibold";
+          }
+          return `
+            <div class="pt-2.5 border-t-2 text-xs ${cls}">
+              <div class="text-[10px] opacity-70 mb-0.5">0${i + 1}</div>
+              <div>${label}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      ${(rev.comment || hasScores) ? `
+        <div class="p-5 rounded-2xl bg-alabaster/70 dark:bg-stone-900/50 border border-sand dark:border-stone-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-wine dark:text-gold">Parecer da Comissão Editorial</h3>
+            ${avgScore ? `<span class="text-xs font-semibold">Média: ${avgScore} / 5.0 ★</span>` : ""}
+          </div>
+
+          ${hasScores ? `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${[
+                ["Originalidade", rev.scores.originalidade],
+                ["Metodologia", rev.scores.metodologia],
+                ["Fontes", rev.scores.fontes],
+                ["Clareza", rev.scores.clareza]
+              ].map(([k, v]) => `
+                <div class="p-3 rounded-xl bg-white dark:bg-[#141312] border border-sand dark:border-stone-800">
+                  <div class="text-[11px] text-stone-400">${k}</div>
+                  <div class="text-xs font-semibold text-gold mt-0.5">${"★".repeat(v)}${"☆".repeat(5 - v)}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          ${rev.comment ? `
+            <div class="p-4 rounded-xl bg-white dark:bg-[#141312] border-l-2 border-wine text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
+              ${esc(rev.comment)}
+            </div>
+          ` : ""}
+        </div>
+      ` : ""}
+
+      ${rev.status === "revisoes" ? `
+        <div class="p-5 rounded-2xl bg-orange-50/60 dark:bg-orange-950/20 border border-orange-200 dark:border-orange-800/70 space-y-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-orange-800 dark:text-orange-300">Ação Necessária</span>
+            <h3 class="text-base font-semibold text-ink dark:text-white mt-0.5">Submeter Versão Revista</h3>
+          </div>
+          <div class="space-y-3">
+            <input type="url" value="${esc(STATE.revisionLink)}" oninput="STATE.revisionLink = this.value" placeholder="Link partilhado da versão revista (https://...)" class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm">
+            <textarea rows="3" oninput="STATE.revisionNote=this.value" placeholder="Nota resumindo as alterações efetuadas..." class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm">${esc(STATE.revisionNote)}</textarea>
+            <button onclick="submitAuthorRevision('${esc(sub.numero)}')" class="px-5 py-2.5 rounded-full bg-wine hover:bg-wine-dark text-white text-xs font-medium transition-colors">
+              Enviar Versão Revista
+            </button>
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-sand dark:border-stone-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAuthorEditModal('${esc(sub.numero)}')" class="px-4 py-2 rounded-full bg-wine hover:bg-wine-dark text-white text-xs font-medium transition-colors">
+            Alterar Candidatura
+          </button>
+          <button onclick="STATE.receipt = STATE.submissions.find(x => x.numero === '${esc(sub.numero)}') || (STATE.lookupResults || []).find(x => x.numero === '${esc(sub.numero)}'); downloadReceiptTxt();" class="px-4 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine transition-colors">
+            Recibo (.TXT)
+          </button>
+          ${(sub.fileUrl || sub.fileLink) ? `
+            <a href="${esc(sub.fileUrl || sub.fileLink)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium text-wine dark:text-gold hover:border-wine transition-colors">
+              Manuscrito ↗
+            </a>
+          ` : ""}
+        </div>
+        <button onclick="confirmDeleteSubmission('${esc(sub.numero)}', 'autor')" class="px-3.5 py-2 rounded-full text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-medium transition-colors">
+          Eliminar
+        </button>
+      </div>
+
+      ${(rev.observationsHist && rev.observationsHist.length > 0) ? `
+        <div class="space-y-3">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-wine dark:text-gold">Histórico de Pareceres (${rev.observationsHist.length})</h4>
+          <div class="space-y-2.5">
+            ${rev.observationsHist.slice().reverse().map((obs, i) => `
+              <div class="p-4 rounded-2xl bg-alabaster/70 dark:bg-stone-900/60 border border-sand dark:border-stone-800 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-medium text-ink dark:text-white">Parecer #${rev.observationsHist.length - i} · <span class="text-wine dark:text-gold">${esc(obs.author || "Comissão Editorial")}</span></span>
+                  <span class="text-stone-400">${fmtDateTime(obs.t)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${esc(obs.text)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-3">Histórico de Tramitação</h4>
+        <div class="space-y-3 border-l border-sand dark:border-stone-800 ml-1.5 pl-4">
+          ${(rev.hist || []).slice().reverse().map(h => `
+            <div class="relative">
+              <span class="absolute -left-[20px] top-1.5 w-2 h-2 rounded-full ${h.type === 'change' ? 'bg-wine' : 'bg-gold'}"></span>
+              <div class="text-xs font-medium text-ink dark:text-stone-200">
+                ${STATUS_META[h.s]?.label || h.s} <span class="font-normal text-stone-400">· ${fmtDateTime(h.t)}</span>
+              </div>
+              ${h.note ? `<p class="text-xs text-stone-500 mt-0.5">${esc(h.note)}</p>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function submitAuthorRevision(numero) {
+  const revLink = (STATE.revisionLink || "").trim();
+  if (!STATE.revisionNote.trim() && !revLink) {
+    toast("Indique o link partilhado da versão revista ou escreva uma nota.", "error");
+    return;
+  }
+  if (revLink && !/^https?:\/\/.+/i.test(revLink)) {
+    toast("O link partilhado deve começar por https:// ou http://.", "error");
+    return;
+  }
+  const sub = STATE.submissions.find(s => s.numero === numero) || (STATE.lookupResults || []).find(s => s.numero === numero);
+  if (sub && revLink) {
+    sub.fileName = "Link partilhado (Versão Revista)";
+    sub.fileUrl = revLink;
+    sub.fileLink = revLink;
+  }
+  const rev = getReview(numero);
+  rev.status = "revista";
+  rev.hist.push({
+    s: "revista",
+    t: Date.now(),
+    note: `Versão revista enviada${revLink ? ` (${revLink})` : ""}. ${STATE.revisionNote.trim()}`
+  });
+  STATE.reviews[numero] = rev;
+
+  if (STATE.fb.connected && STATE.fb.db) {
+    try {
+      const { doc, updateDoc, setDoc } = STATE.fb.fs;
+      if (revLink) await updateDoc(doc(STATE.fb.db, "candidaturas", numero), { fileName: "Link partilhado (Versão Revista)", fileUrl: revLink, fileLink: revLink });
+      await setDoc(doc(STATE.fb.db, "reviews", numero), rev);
+    } catch (e) {}
+  }
+
+  STATE.revisionNote = "";
+  STATE.revisionLink = "";
+  persistAll();
+  toast("Versão revista enviada com sucesso!", "success");
+  performLookup();
+}
+
+// ============================================================================
+// VISTA D: ARQUIVO DIGITAL & REVISTA
+// ============================================================================
+function renderArquivo() {
+  const cArc = STATE.cms.arquivo;
+  const q = STATE.archiveQuery.toLowerCase().trim();
+  let published = STATE.submissions.filter(s => getReview(s.numero).status === "aceite");
+
+  if (q) {
+    published = published.filter(s =>
+      s.titulo.toLowerCase().includes(q) ||
+      (s.subtitulo || "").toLowerCase().includes(q) ||
+      s.resumo.toLowerCase().includes(q) ||
+      s.autores.some(a => a.nome.toLowerCase().includes(q)) ||
+      s.keywords.some(k => k.toLowerCase().includes(q))
+    );
+  }
+  if (STATE.archiveArea !== "todas") published = published.filter(s => s.area === STATE.archiveArea);
+  if (STATE.archiveCiclo !== "todos") published = published.filter(s => s.ciclo === STATE.archiveCiclo);
+
+  published.sort((a, b) => {
+    if (STATE.archiveSort === "antigos") return a.criado - b.criado;
+    if (STATE.archiveSort === "alfabetica") return a.titulo.localeCompare(b.titulo, "pt");
+    return b.criado - a.criado;
+  });
+
+  return `
+    <div class="space-y-8">
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-7 sm:p-10 shadow-subtle space-y-6">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${esc(cArc.eyebrow)}</span>
+          <h1 class="text-3xl font-semibold text-ink dark:text-white mt-1.5">${esc(cArc.title)}</h1>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1.5 max-w-2xl">${esc(cArc.subtitle)}</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+          <input type="text" value="${esc(STATE.archiveQuery)}" oninput="STATE.archiveQuery=this.value; render();" placeholder="Pesquisar título, autor, tag..." class="px-4 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-xs">
+
+          <select onchange="STATE.archiveArea=this.value; render();" class="px-3.5 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-xs">
+            <option value="todas">Todas as Áreas</option>
+            ${AREAS.map(a => `<option value="${a}" ${STATE.archiveArea === a ? "selected" : ""}>${a}</option>`).join("")}
+          </select>
+
+          <select onchange="STATE.archiveCiclo=this.value; render();" class="px-3.5 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-xs">
+            <option value="todos">Todos os Ciclos</option>
+            ${CICLOS.map(c => `<option value="${c}" ${STATE.archiveCiclo === c ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+
+          <select onchange="STATE.archiveSort=this.value; render();" class="px-3.5 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900/60 text-xs">
+            <option value="recentes" ${STATE.archiveSort === "recentes" ? "selected" : ""}>Mais recentes</option>
+            <option value="antigos" ${STATE.archiveSort === "antigos" ? "selected" : ""}>Mais antigos</option>
+            <option value="alfabetica" ${STATE.archiveSort === "alfabetica" ? "selected" : ""}>Ordem alfabética</option>
+          </select>
+        </div>
+      </div>
+
+      ${published.length === 0 ? `
+        <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-16 text-center shadow-subtle">
+          <p class="text-sm text-stone-500">Ainda não existem artigos publicados disponíveis neste filtro.</p>
+        </div>
+      ` : `
+        <div class="grid md:grid-cols-2 gap-6">
+          ${published.map(art => `
+            <article class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-7 shadow-subtle flex flex-col justify-between hover:border-wine/40 dark:hover:border-gold/40 transition-all">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-medium text-wine dark:text-gold">${esc(art.area)}</span>
+                  <span class="text-xs text-stone-400">${esc(art.edicao || "Revista NEH")} ${art.paginas ? `· ${esc(art.paginas)}` : ""}</span>
+                </div>
+
+                <h2 class="text-xl font-semibold text-ink dark:text-white leading-snug mb-1.5 cursor-pointer hover:text-wine dark:hover:text-gold transition-colors" onclick="openArticleModal('${esc(art.numero)}')">
+                  ${esc(art.titulo)}
+                </h2>
+                ${art.subtitulo ? `<p class="text-xs text-stone-400 italic mb-3">${esc(art.subtitulo)}</p>` : ""}
+
+                <div class="text-xs font-medium text-stone-600 dark:text-stone-300 mb-3">
+                  ${esc(art.autores.map(a => a.nome).join(" · "))} <span class="font-normal text-stone-400">(${esc(art.ciclo)})</span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 line-clamp-3 leading-relaxed mb-5">
+                  ${esc(art.resumo)}
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-sand dark:border-stone-800 flex items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  ${art.keywords.slice(0, 3).map(k => `<span class="px-2.5 py-0.5 rounded-full bg-alabaster dark:bg-stone-900 text-[11px] text-stone-500">${esc(k)}</span>`).join("")}
+                </div>
+                <button onclick="openArticleModal('${esc(art.numero)}')" class="px-4 py-2 rounded-full bg-ink dark:bg-stone-100 text-white dark:text-ink text-xs font-medium hover:opacity-90 shrink-0">
+                  Ler &amp; Citar
+                </button>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `}
+      ${renderDynamicBlocksForPage('arquivo')}
+    </div>
+  `;
+}
+
+function openArticleModal(numero) {
+  const art = STATE.submissions.find(s => s.numero === numero);
+  if (!art) return;
+
+  const year = new Date(art.criado).getFullYear();
+  const authorsStr = art.autores.map(a => a.nome).join("; ");
+  const firstAuthor = art.autores[0]?.nome || "Autor";
+  const parts = firstAuthor.split(" ");
+  const lastName = parts[parts.length - 1].toUpperCase();
+  const restName = parts.slice(0, -1).join(" ");
+
+  const citeNP405 = `${lastName}, ${restName}${art.autores.length > 1 ? " [et al.]" : ""} — ${art.titulo}. ${STATE.cms.brand.title} (${STATE.cms.brand.footerBrand}). Lisboa. ${STATE.cms.brand.issn}. (${year}), ${art.paginas || "pp. 1–25"}.`;
+  const citeChicago = `${firstAuthor}${art.autores.length > 1 ? " et al." : ""}. "${art.titulo}." ${STATE.cms.brand.title} (${STATE.cms.brand.footerBrand}) (${year}): ${art.paginas ? art.paginas.replace("pp. ", "") : "1–25"}.`;
+  const citeAPA = `${parts[parts.length - 1]}, ${restName.charAt(0)}. (${year}). ${art.titulo}. ${STATE.cms.brand.title} (${STATE.cms.brand.footerBrand}), ${art.paginas ? art.paginas.replace("pp. ", "") : "1–25"}.`;
+
+  openModal(`
+    <div class="p-7 sm:p-9 max-h-[88vh] overflow-y-auto space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-sand dark:border-stone-800 pb-5">
+        <div>
+          <span class="text-xs font-medium text-wine dark:text-gold">${esc(art.area)} · ${esc(art.tipologia)}</span>
+          <h2 class="text-2xl font-semibold text-ink dark:text-white mt-1.5 leading-snug">${esc(art.titulo)}</h2>
+          ${art.subtitulo ? `<p class="text-sm text-stone-400 italic mt-0.5">${esc(art.subtitulo)}</p>` : ""}
+        </div>
+        <button onclick="closeModal()" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400">✕</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 text-xs bg-alabaster dark:bg-stone-900/60 p-4 rounded-2xl border border-sand dark:border-stone-800">
+        <div><span class="text-stone-400">Autoria:</span> <strong class="text-ink dark:text-white font-medium">${esc(authorsStr)}</strong></div>
+        <div><span class="text-stone-400">Edição:</span> <strong>${esc(art.edicao || "Revista NEH FLUL")}</strong></div>
+        <div><span class="text-stone-400">Ciclo:</span> <strong>${esc(art.ciclo)}</strong></div>
+        <div><span class="text-stone-400">Cronologia:</span> <strong>${esc(art.cronologia || "Não especificada")}</strong></div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-wine dark:text-gold">Resumo</h3>
+        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${esc(art.resumo)}</p>
+        ${art.abstractEn ? `
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-400 pt-2">Abstract</h3>
+          <p class="text-sm text-stone-500 italic leading-relaxed">${esc(art.abstractEn)}</p>
+        ` : ""}
+      </div>
+
+      <div class="p-5 rounded-2xl bg-alabaster/70 dark:bg-stone-900/60 border border-sand dark:border-stone-800 space-y-3">
+        <div class="text-xs font-semibold uppercase tracking-wider text-gold">Como Citar</div>
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 flex items-start justify-between gap-3">
+            <div><strong class="text-wine dark:text-gold block mb-0.5">NP 405</strong><span class="text-stone-600 dark:text-stone-300">${esc(citeNP405)}</span></div>
+            <button onclick="copyText(\`${esc(citeNP405)}\`, 'Citação NP 405')" class="px-3 py-1 rounded-full bg-alabaster dark:bg-stone-800 font-medium shrink-0 hover:text-wine">Copiar</button>
+          </div>
+          <div class="p-3 rounded-xl bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 flex items-start justify-between gap-3">
+            <div><strong class="text-wine dark:text-gold block mb-0.5">Chicago (17.ª ed.)</strong><span class="text-stone-600 dark:text-stone-300">${esc(citeChicago)}</span></div>
+            <button onclick="copyText(\`${esc(citeChicago)}\`, 'Citação Chicago')" class="px-3 py-1 rounded-full bg-alabaster dark:bg-stone-800 font-medium shrink-0 hover:text-wine">Copiar</button>
+          </div>
+          <div class="p-3 rounded-xl bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 flex items-start justify-between gap-3">
+            <div><strong class="text-wine dark:text-gold block mb-0.5">APA (7.ª ed.)</strong><span class="text-stone-600 dark:text-stone-300">${esc(citeAPA)}</span></div>
+            <button onclick="copyText(\`${esc(citeAPA)}\`, 'Citação APA')" class="px-3 py-1 rounded-full bg-alabaster dark:bg-stone-800 font-medium shrink-0 hover:text-wine">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div class="flex flex-wrap gap-2">
+          ${(art.fileUrl || art.fileLink) ? `<a href="${esc(art.fileUrl || art.fileLink)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-wine hover:bg-wine-dark text-white text-xs font-medium">Ler Artigo Original ↗</a>` : ""}
+          <button onclick="downloadArticleSummarySheet('${esc(art.numero)}')" class="px-4 py-2.5 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine">
+            Ficha (.TXT)
+          </button>
+        </div>
+        <button onclick="closeModal()" class="px-4 py-2.5 rounded-full border border-sand dark:border-stone-700 text-xs font-medium">Fechar</button>
+      </div>
+    </div>
+  `, "max-w-2xl");
+}
+
+function downloadArticleSummarySheet(numero) {
+  const art = STATE.submissions.find(s => s.numero === numero);
+  if (!art) return;
+  const txt = `${STATE.cms.brand.title.toUpperCase()} (${STATE.cms.brand.footerBrand})\n${art.edicao || ""}\n\nTÍTULO: ${art.titulo}\nAUTORES: ${art.autores.map(a => a.nome).join(", ")}\nÁREA: ${art.area}\n\nRESUMO:\n${art.resumo}\n\nPALAVRAS-CHAVE: ${art.keywords.join(", ")}\n`;
+  const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `NEH_FLUL_${art.numero}.txt`;
+  a.click();
+}
+
+// ============================================================================
+// VISTA E: REGULAMENTO, NORMAS & FAQ
+// ============================================================================
+function renderRegulamento() {
+  const cReg = STATE.cms.regulamento;
+  const fq = STATE.faqQuery.toLowerCase().trim();
+  const filteredFaqs = fq ? cReg.faqs.filter(f => f.q.toLowerCase().includes(fq) || f.a.toLowerCase().includes(fq)) : cReg.faqs;
+
+  return `
+    <div class="max-w-4xl mx-auto space-y-10">
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-7 sm:p-10 shadow-subtle">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-sand dark:border-stone-800 pb-6 mb-8">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${esc(cReg.eyebrow)}</span>
+            <h1 class="text-3xl font-semibold text-ink dark:text-white mt-1.5">${esc(cReg.title)}</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            ${(cReg.pdfUrl || cReg.pdfDataUrl) ? `
+              <a href="${esc(cReg.pdfDataUrl || cReg.pdfUrl)}" ${cReg.pdfDataUrl ? `download="${esc(cReg.pdfName || 'Regulamento_Revista_NEH.pdf')}"` : 'target="_blank" rel="noopener noreferrer"'} class="px-4 py-2.5 rounded-full bg-gold text-white text-xs font-medium">
+                Regulamento Oficial (PDF)
+              </a>
+            ` : ""}
+            <button onclick="downloadTemplateGuide()" class="px-4 py-2.5 rounded-full bg-wine hover:bg-wine-dark text-white text-xs font-medium">
+              Folha de Estilo (.TXT)
+            </button>
+          </div>
+        </div>
+
+        ${(cReg.pdfUrl || cReg.pdfDataUrl) ? `
+          <div class="mb-8 p-4 rounded-2xl bg-alabaster dark:bg-stone-900 border border-sand dark:border-stone-800 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-ink dark:text-stone-200">${esc(cReg.pdfName || "Regulamento da Revista (PDF)")}</span>
+              <a href="${esc(cReg.pdfDataUrl || cReg.pdfUrl)}" ${cReg.pdfDataUrl ? `download="${esc(cReg.pdfName || 'Regulamento_Revista_NEH.pdf')}"` : 'target="_blank" rel="noopener noreferrer"'} class="font-medium text-wine dark:text-gold hover:underline">Abrir completo →</a>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-sand dark:border-stone-800 bg-white dark:bg-stone-950 h-[420px]">
+              <iframe src="${esc(cReg.pdfDataUrl || cReg.pdfUrl)}" class="w-full h-full" title="Regulamento Oficial PDF"></iframe>
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="grid md:grid-cols-2 gap-8 text-sm">
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-semibold text-wine dark:text-gold text-base mb-2.5">${esc(cReg.sec1Title)}</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-stone-600 dark:text-stone-300 text-xs sm:text-sm">
+                ${cReg.sec1Items.map(item => `<li>${esc(item)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-semibold text-wine dark:text-gold text-base mb-2.5">${esc(cReg.sec2Title)}</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-stone-600 dark:text-stone-300 text-xs sm:text-sm">
+                ${cReg.sec2Items.map(item => `<li>${esc(item)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="font-semibold text-wine dark:text-gold text-base">3. Guia de Citação (Notas de Rodapé)</h3>
+            <div class="space-y-2.5 text-xs text-stone-600 dark:text-stone-300">
+              <div class="p-3.5 rounded-xl bg-alabaster/70 dark:bg-stone-900/50 border border-sand dark:border-stone-800">
+                <strong class="block text-ink dark:text-white mb-0.5">Monografia:</strong>
+                Vitorino Magalhães Godinho, <em>Os Descobrimentos e a Economia Mundial</em>, 2.ª ed., vol. 1 (Lisboa: Editorial Presença, 1984), 112–118.
+              </div>
+              <div class="p-3.5 rounded-xl bg-alabaster/70 dark:bg-stone-900/50 border border-sand dark:border-stone-800">
+                <strong class="block text-ink dark:text-white mb-0.5">Artigo em Periódico:</strong>
+                António Manuel Hespanha, «A Fazenda», em <em>História de Portugal</em>, dir. José Mattoso, vol. 4 (Lisboa: Círculo de Leitores, 1993), 203–239.
+              </div>
+              <div class="p-3.5 rounded-xl bg-alabaster/70 dark:bg-stone-900/50 border border-sand dark:border-stone-800">
+                <strong class="block text-ink dark:text-white mb-0.5">Documentação Arquivística:</strong>
+                Arquivo Nacional da Torre do Tombo (ANTT), <em>Real Mesa Censória</em>, cx. 14, doc. 28, fl. 3r.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-7 sm:p-10 shadow-subtle">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <h2 class="text-2xl font-semibold text-ink dark:text-white">Perguntas Frequentes</h2>
+          <input type="text" value="${esc(STATE.faqQuery)}" oninput="STATE.faqQuery=this.value; render();" placeholder="Filtrar perguntas..." class="sm:w-60 px-3.5 py-2 rounded-full border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+        </div>
+
+        <div class="divide-y divide-sand dark:divide-stone-800">
+          ${filteredFaqs.map(f => `
+            <details class="py-4 group">
+              <summary class="flex items-center justify-between cursor-pointer font-medium text-sm sm:text-base text-ink dark:text-stone-100 group-hover:text-wine dark:group-hover:text-gold list-none">
+                <span>${esc(f.q)}</span>
+                <span class="text-gold ml-3 transition-transform group-open:rotate-45 text-lg font-light">+</span>
+              </summary>
+              <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-2.5 leading-relaxed">${esc(f.a)}</p>
+            </details>
+          `).join("")}
+        </div>
+      </div>
+      ${renderDynamicBlocksForPage('regulamento')}
+    </div>
+  `;
+}
+
+function downloadTemplateGuide() {
+  const txt = `FOLHA DE ESTILO & TEMPLATE DE SUBMISSÃO — ${STATE.cms.brand.title.toUpperCase()}\n\n1. ESTRUTURA DO MANUSCRITO:\n- Título em Português e em Inglês\n- Nome(s) completo(s) do(s) autor(es) e afiliação institucional\n- Resumo (150-250 palavras) + 3 a 6 Palavras-chave\n- Abstract (150-250 palavras) + Keywords\n- Corpo do Texto (4.000 a 8.000 palavras)\n- Fontes Manuscritas / Impressas e Bibliografia Final\n`;
+  const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "NEH_FLUL_Folha_de_Estilo.txt";
+  a.click();
+}
+
+// ============================================================================
+// VISTA F: PAINEL DA DIREÇÃO
+// ============================================================================
+function renderDirecao() {
+  if (!STATE.editorMode) return renderHome();
+
+  return `
+    <div class="space-y-8">
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 sm:p-8 shadow-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-wine dark:text-gold">Conselho Editorial</span>
+          <h1 class="text-2xl sm:text-3xl font-semibold text-ink dark:text-white mt-1">Painel da Direção</h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-full bg-alabaster dark:bg-stone-900 p-1 border border-sand dark:border-stone-800">
+            <button onclick="STATE.dirMainTab='editorial'; render();" class="px-4 py-1.5 rounded-full text-xs font-medium transition-all ${STATE.dirMainTab === "editorial" ? "bg-wine text-white" : "text-stone-500 hover:text-ink"}">
+              Candidaturas
+            </button>
+            <button onclick="STATE.dirMainTab='design'; render();" class="px-4 py-1.5 rounded-full text-xs font-medium transition-all ${STATE.dirMainTab === "design" ? "bg-wine text-white" : "text-stone-500 hover:text-ink"}">
+              Design &amp; Textos
+            </button>
+          </div>
+
+          ${STATE.dirMainTab === "editorial" ? `
+            <button onclick="openCallSettingsModal()" class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine transition-colors">
+              Chamada
+            </button>
+            <button onclick="exportCSV()" class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine transition-colors">
+              CSV
+            </button>
+            <button onclick="exportJSON()" class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine transition-colors">
+              JSON
+            </button>
+          ` : `
+            <button onclick="navigate('home')" class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine transition-colors">
+              Pré-visualizar
+            </button>
+            <button onclick="resetCMSDefaults()" class="px-3.5 py-2 rounded-full border border-rose-200 dark:border-rose-900 text-rose-600 text-xs font-medium hover:bg-rose-50 transition-colors">
+              Repor
+            </button>
+            <button onclick="saveCMSChanges()" class="px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium transition-colors">
+              Guardar ✓
+            </button>
+          `}
+        </div>
+      </div>
+
+      ${STATE.dirMainTab === "editorial" ? renderDirecaoEditorial() : renderDirecaoDesignCMS()}
+    </div>
+  `;
+}
+
+function renderDirecaoEditorial() {
+  const all = STATE.submissions;
+  const total = all.length;
+  const countByStatus = st => all.filter(s => getReview(s.numero).status === st).length;
+  const aceites = countByStatus("aceite");
+  const taxaAceitacao = total ? Math.round((aceites / total) * 100) : 0;
+
+  const dq = STATE.dirQuery.toLowerCase().trim();
+  const filtered = all.filter(s => {
+    const st = getReview(s.numero).status;
+    const matchSt = STATE.dirFilter === "todos" || st === STATE.dirFilter;
+    const matchQ = !dq || (s.titulo + s.numero + s.area + s.autores.map(a => a.nome).join(" ")).toLowerCase().includes(dq);
+    return matchSt && matchQ;
+  });
+
+  return `
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-4">
+        <div class="text-[11px] text-stone-400">Total</div>
+        <div class="font-editorial text-2xl font-semibold text-ink dark:text-white mt-0.5">${total}</div>
+      </div>
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-4">
+        <div class="text-[11px] text-stone-400">Por Triar</div>
+        <div class="font-editorial text-2xl font-semibold text-stone-700 dark:text-stone-300 mt-0.5">${countByStatus("recebido")}</div>
+      </div>
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-4">
+        <div class="text-[11px] text-amber-600">Em Revisão</div>
+        <div class="font-editorial text-2xl font-semibold text-amber-600 mt-0.5">${countByStatus("revisao")}</div>
+      </div>
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-4">
+        <div class="text-[11px] text-orange-600">Revisões</div>
+        <div class="font-editorial text-2xl font-semibold text-orange-600 mt-0.5">${countByStatus("revisoes") + countByStatus("revista")}</div>
+      </div>
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-4">
+        <div class="text-[11px] text-emerald-600">Aceites</div>
+        <div class="font-editorial text-2xl font-semibold text-emerald-600 mt-0.5">${aceites}</div>
+      </div>
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-4">
+        <div class="text-[11px] text-wine dark:text-gold">Aceitação</div>
+        <div class="font-editorial text-2xl font-semibold text-wine dark:text-gold mt-0.5">${taxaAceitacao}%</div>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 flex-1">
+        <input id="dir-search" type="text" value="${esc(STATE.dirQuery)}" oninput="STATE.dirQuery=this.value; render();" placeholder="Pesquisar código, título, autor..." class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs sm:w-64">
+        <select onchange="STATE.dirFilter=this.value; render();" class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          <option value="todos">Todos os Estados (${total})</option>
+          ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${STATE.dirFilter === k ? "selected" : ""}>${v.label}</option>`).join("")}
+        </select>
+      </div>
+
+      <div class="inline-flex rounded-full bg-alabaster dark:bg-stone-900 p-1 border border-sand dark:border-stone-800 self-start">
+        <button onclick="STATE.dirViewMode='lista'; render();" class="px-3 py-1 rounded-full text-xs font-medium transition-colors ${STATE.dirViewMode === "lista" ? "bg-white dark:bg-stone-800 text-wine dark:text-gold" : "text-stone-500"}">
+          Lista
+        </button>
+        <button onclick="STATE.dirViewMode='kanban'; render();" class="px-3 py-1 rounded-full text-xs font-medium transition-colors ${STATE.dirViewMode === "kanban" ? "bg-white dark:bg-stone-800 text-wine dark:text-gold" : "text-stone-500"}">
+          Kanban
+        </button>
+      </div>
+    </div>
+
+    ${STATE.dirViewMode === "kanban" ? renderDirKanban(filtered) : renderDirList(filtered)}
+  `;
+}
+
+function renderDirecaoDesignCMS() {
+  const c = STATE.cms;
+  const subTabs = [
+    { id: "builder", label: "Blocos & Páginas" },
+    { id: "visual",  label: "Cores & Marca" },
+    { id: "home",    label: "Textos Início" },
+    { id: "paginas", label: "Submeter & Arquivo" },
+    { id: "normas",  label: "Regulamento & FAQ" }
+  ];
+
+  const colorPresets = [
+    { name: "Bordô & Ouro FLUL", wine: "#18181B", gold: "#A67922", bg: "#FCFBFA" },
+    { name: "Azul Olisipo", wine: "#1E3A8A", gold: "#B45309", bg: "#F8FAFC" },
+    { name: "Verde Convento", wine: "#14532D", gold: "#A16207", bg: "#F9FAF8" },
+    { name: "Terracota Antiga", wine: "#9A3412", gold: "#4D7C0F", bg: "#FDFBF7" }
+  ];
+
+  const serifFonts = [
+    { label: "Fraunces (Editorial)", val: "'Fraunces', Georgia, serif" },
+    { label: "Cormorant Garamond", val: "'Cormorant Garamond', Georgia, serif" },
+    { label: "Playfair Display", val: "'Playfair Display', Georgia, serif" },
+    { label: "Plus Jakarta Sans", val: "'Plus Jakarta Sans', system-ui, sans-serif" }
+  ];
+
+  const sansFonts = [
+    { label: "Plus Jakarta Sans", val: "'Plus Jakarta Sans', system-ui, sans-serif" },
+    { label: "Fraunces", val: "'Fraunces', Georgia, serif" },
+    { label: "Georgia", val: "Georgia, 'Times New Roman', serif" }
+  ];
+
+  let bodyHtml = "";
+
+  if (STATE.cmsSubTab === "builder") {
+    const allPageTargets = [
+      { key: "home", label: "Início (Home)" },
+      { key: "submeter", label: "Submeter Artigo" },
+      { key: "consultar", label: "Consultar Estado" },
+      { key: "arquivo", label: "Arquivo" },
+      { key: "regulamento", label: "Regulamento" },
+      ...(c.customPages || []).map(p => ({ key: `page:${p.slug}`, label: `Página Extra: ${p.title}` }))
+    ];
+    const targetKey = STATE.builderTargetPage || "home";
+    const targetBlocks = (c.pageBlocks && c.pageBlocks[targetKey]) || [];
+
+    bodyHtml = `
+      <div class="space-y-6">
+        <div class="p-6 rounded-3xl bg-wine text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-gold-light">Edição Visual</span>
+            <h3 class="text-lg font-semibold mt-0.5">Editar Textos e Blocos Diretamente no Site</h3>
+          </div>
+          <button type="button" onclick="toggleInlineLiveEdit()" class="px-5 py-2.5 rounded-full font-medium text-xs shrink-0 transition-all ${STATE.liveEditMode ? "bg-emerald-500 text-white" : "bg-gold text-white"}">
+            ${STATE.liveEditMode ? "✓ Modo Visual Ativo" : "Ativar Edição Direta"}
+          </button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-semibold text-ink dark:text-white">Páginas no Menu</h3>
+                <button type="button" onclick="createCustomCMSPage()" class="px-3 py-1.5 rounded-full bg-wine text-white text-xs font-medium">+ Nova</button>
+              </div>
+              <div class="space-y-2.5">
+                ${(c.customPages || []).length === 0 ? `<p class="text-xs text-stone-400">Sem páginas adicionais.</p>` : (c.customPages || []).map((p, pi) => `
+                  <div class="p-3 rounded-xl bg-alabaster dark:bg-stone-900 border border-sand dark:border-stone-800 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <input type="text" value="${esc(p.title)}" oninput="STATE.cms.customPages[${pi}].title=this.value; renderChrome();" class="flex-1 px-2.5 py-1.5 rounded-lg border border-sand dark:border-stone-700 bg-white dark:bg-[#141312] text-xs font-medium">
+                      <button type="button" onclick="navigate('page:${esc(p.slug)}')" class="px-2.5 py-1.5 rounded-lg bg-wine-soft text-wine text-xs">Abrir</button>
+                      <button type="button" onclick="deleteCustomCMSPage(${pi})" class="px-2 py-1.5 text-rose-600 text-xs">✕</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-semibold text-ink dark:text-white">Links Externos</h3>
+                <button type="button" onclick="STATE.cms.customNavLinks.push({label:'NEH FLUL', url:'https://', newTab:true}); render();" class="px-3 py-1.5 rounded-full bg-wine text-white text-xs font-medium">+ Link</button>
+              </div>
+              <div class="space-y-2">
+                ${(c.customNavLinks || []).map((l, li) => `
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="${esc(l.label)}" oninput="STATE.cms.customNavLinks[${li}].label=this.value; renderChrome();" class="w-1/3 px-2.5 py-1.5 rounded-lg border border-sand dark:border-stone-700 bg-alabaster dark:bg-stone-900 text-xs">
+                    <input type="text" value="${esc(l.url)}" oninput="STATE.cms.customNavLinks[${li}].url=this.value; renderChrome();" class="flex-1 px-2.5 py-1.5 rounded-lg border border-sand dark:border-stone-700 bg-alabaster dark:bg-stone-900 text-xs">
+                    <button type="button" onclick="STATE.cms.customNavLinks.splice(${li}, 1); render();" class="px-2 text-rose-600">✕</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sand dark:border-stone-800 pb-4">
+                <h3 class="text-base font-semibold text-ink dark:text-white">Blocos da Página</h3>
+                <select onchange="STATE.builderTargetPage=this.value; render();" class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs font-medium">
+                  ${allPageTargets.map(pt => `<option value="${esc(pt.key)}" ${targetKey === pt.key ? "selected" : ""}>${esc(pt.label)}</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="addPageBlock('${esc(targetKey)}', 'rich_text')" class="px-3.5 py-1.5 rounded-full bg-wine text-white text-xs font-medium">+ Texto</button>
+                <button type="button" onclick="addPageBlock('${esc(targetKey)}', 'buttons_bar')" class="px-3.5 py-1.5 rounded-full border border-sand dark:border-stone-700 text-xs font-medium">+ Botões</button>
+                <button type="button" onclick="addPageBlock('${esc(targetKey)}', 'cards_grid')" class="px-3.5 py-1.5 rounded-full border border-sand dark:border-stone-700 text-xs font-medium">+ Cartões</button>
+                <button type="button" onclick="addPageBlock('${esc(targetKey)}', 'hero_banner')" class="px-3.5 py-1.5 rounded-full border border-sand dark:border-stone-700 text-xs font-medium">+ Banner</button>
+                <button type="button" onclick="addPageBlock('${esc(targetKey)}', 'image_media')" class="px-3.5 py-1.5 rounded-full border border-sand dark:border-stone-700 text-xs font-medium">+ Imagem</button>
+              </div>
+
+              <div class="space-y-2.5">
+                ${targetBlocks.length === 0 ? `<p class="text-xs text-stone-400 py-6 text-center">Nenhum bloco extra nesta página.</p>` : targetBlocks.map((b, bi) => `
+                  <div class="p-3.5 rounded-2xl bg-alabaster dark:bg-stone-900 border border-sand dark:border-stone-800 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-semibold uppercase text-wine dark:text-gold mr-2">${esc(b.type)}</span>
+                      <span class="text-xs font-medium text-ink dark:text-white">${esc(b.title || "Bloco")}</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <button type="button" onclick="openBlockEditorModal('${esc(targetKey)}', ${bi})" class="px-3 py-1 rounded-full bg-wine text-white text-xs">Editar</button>
+                      <button type="button" onclick="deletePageBlock('${esc(targetKey)}', ${bi})" class="px-2 py-1 text-rose-600 text-xs">✕</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (STATE.cmsSubTab === "visual") {
+    bodyHtml = `
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 space-y-5">
+          <h3 class="text-lg font-semibold text-ink dark:text-white">Paleta &amp; Tipografia</h3>
+          <div class="grid sm:grid-cols-2 gap-2">
+            ${colorPresets.map(p => `
+              <button type="button" onclick="applyColorPreset('${p.wine}', '${p.gold}', '${p.bg}')" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-left text-xs font-medium">
+                <span class="flex -space-x-1 shrink-0">
+                  <span class="w-4 h-4 rounded-full border border-white" style="background:${p.wine}"></span>
+                  <span class="w-4 h-4 rounded-full border border-white" style="background:${p.gold}"></span>
+                </span>
+                <span class="truncate">${p.name}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Principal</label>
+              <input type="color" value="${esc(c.theme.wine)}" oninput="updateCMS('theme.wine', this.value, true)" class="w-full h-9 rounded-lg border border-sand cursor-pointer">
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Destaque</label>
+              <input type="color" value="${esc(c.theme.gold)}" oninput="updateCMS('theme.gold', this.value, true)" class="w-full h-9 rounded-lg border border-sand cursor-pointer">
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Fundo</label>
+              <input type="color" value="${esc(c.theme.alabaster)}" oninput="updateCMS('theme.alabaster', this.value, true)" class="w-full h-9 rounded-lg border border-sand cursor-pointer">
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-stone-400 mb-1">Títulos</label>
+              <select onchange="updateCMS('theme.fontSerif', this.value, true)" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+                ${serifFonts.map(f => `<option value="${esc(f.val)}" ${c.theme.fontSerif === f.val ? "selected" : ""}>${f.label}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-stone-400 mb-1">Corpo</label>
+              <select onchange="updateCMS('theme.fontSans', this.value, true)" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+                ${sansFonts.map(f => `<option value="${esc(f.val)}" ${c.theme.fontSans === f.val ? "selected" : ""}>${f.label}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 space-y-4">
+          <h3 class="text-lg font-semibold text-ink dark:text-white">Identidade Institucional</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Título</label>
+              <input type="text" value="${esc(c.brand.title)}" oninput="updateCMS('brand.title', this.value, true)" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">Subtítulo</label>
+              <input type="text" value="${esc(c.brand.subtitle)}" oninput="updateCMS('brand.subtitle', this.value, true)" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Logótipo (URL)</label>
+            <input type="text" value="${esc(c.brand.logoUrl || "")}" oninput="updateCMS('brand.logoUrl', this.value, true)" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (STATE.cmsSubTab === "home") {
+    bodyHtml = `
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 space-y-4">
+        <h3 class="text-lg font-semibold text-ink dark:text-white">Textos da Página Início</h3>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Título (Início)</label>
+            <input type="text" value="${esc(c.home.heroTitlePrefix)}" oninput="updateCMS('home.heroTitlePrefix', this.value)" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Título (Destaque Itálico)</label>
+            <input type="text" value="${esc(c.home.heroTitleHighlight)}" oninput="updateCMS('home.heroTitleHighlight', this.value)" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-stone-400 mb-1">Subtítulo Hero</label>
+          <textarea rows="2" oninput="updateCMS('home.heroSubtitle', this.value)" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(c.home.heroSubtitle)}</textarea>
+        </div>
+      </div>
+    `;
+  } else if (STATE.cmsSubTab === "paginas") {
+    bodyHtml = `
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 space-y-4">
+        <h3 class="text-lg font-semibold text-ink dark:text-white">Submeter, Consultar &amp; Arquivo</h3>
+        <div>
+          <label class="block text-[11px] text-stone-400 mb-1">Declaração de Originalidade</label>
+          <textarea rows="3" oninput="updateCMS('submeter.declaration', this.value)" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(c.submeter.declaration)}</textarea>
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-6 space-y-4">
+        <h3 class="text-lg font-semibold text-ink dark:text-white">Regulamento PDF</h3>
+        <input type="url" value="${esc(c.regulamento.pdfUrl || "")}" oninput="updateCMS('regulamento.pdfUrl', this.value)" placeholder="https://.../regulamento.pdf" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+      </div>
+    `;
+  }
+
+  return `
+    <div class="flex flex-wrap gap-2">
+      ${subTabs.map(t => `
+        <button type="button" onclick="STATE.cmsSubTab='${t.id}'; render();" class="px-4 py-2 rounded-full text-xs font-medium transition-all ${STATE.cmsSubTab === t.id
+          ? "bg-wine-soft dark:bg-wine/30 text-wine dark:text-rose-200"
+          : "text-stone-500 hover:bg-white dark:hover:bg-stone-900"}">
+          ${t.label}
+        </button>
+      `).join("")}
+    </div>
+    ${bodyHtml}
+  `;
+}
+
+function updateCMS(path, val, applyLive = false, reRenderNav = false) {
+  const parts = path.split(".");
+  let cur = STATE.cms;
+  for (let i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
+  cur[parts[parts.length - 1]] = val;
+  if (applyLive) applyCMSToDOM();
+  if (reRenderNav) renderChrome();
+}
+
+function applyColorPreset(wine, gold, bg) {
+  STATE.cms.theme.wine = wine;
+  STATE.cms.theme.gold = gold;
+  STATE.cms.theme.alabaster = bg;
+  applyCMSToDOM();
+  render();
+  toast("Paleta de cores aplicada!", "success");
+}
+
+async function saveCMSChanges() {
+  persistAll();
+  if (STATE.fb.connected && STATE.fb.db) {
+    try {
+      const { doc, setDoc } = STATE.fb.fs;
+      await setDoc(doc(STATE.fb.db, "config", "cms"), STATE.cms);
+    } catch (e) {
+      toast("Erro ao sincronizar CMS.", "error");
+      return;
+    }
+  }
+  toast("Alterações guardadas com sucesso!", "success");
+  renderChrome();
+}
+
+function createCustomCMSPage() {
+  const title = prompt("Nome da nova página:");
+  if (!title || !title.trim()) return;
+  const slug = title.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("pagina-" + Date.now());
+  STATE.cms.customPages.push({ slug, eyebrow: "Secção", title: title.trim(), subtitle: "" });
+  STATE.cms.pageBlocks[`page:${slug}`] = [createDefaultBlock("rich_text")];
+  STATE.builderTargetPage = `page:${slug}`;
+  persistAll();
+  render();
+}
+
+function deleteCustomCMSPage(idx) {
+  const page = STATE.cms.customPages[idx];
+  if (!page) return;
+  delete STATE.cms.pageBlocks[`page:${page.slug}`];
+  STATE.cms.customPages.splice(idx, 1);
+  STATE.builderTargetPage = "home";
+  persistAll();
+  render();
+}
+
+function resetCMSDefaults() {
+  STATE.cms = getDefaultCMS();
+  persistAll();
+  applyCMSToDOM();
+  render();
+  toast("Design original reposto.", "info");
+}
+
+function renderDirKanban(items) {
+  const cols = [
+    { id: "recebido", title: "Recebidos" },
+    { id: "revisao", title: "Em Revisão" },
+    { id: "revisoes", title: "Revisões", extra: "revista" },
+    { id: "aceite", title: "Aceites" },
+    { id: "rejeitado", title: "Não Aceites" }
+  ];
+
+  return `
+    <div class="grid md:grid-cols-3 xl:grid-cols-5 gap-4 items-start">
+      ${cols.map(col => {
+        const colItems = items.filter(s => {
+          const st = getReview(s.numero).status;
+          return st === col.id || (col.extra && st === col.extra);
+        });
+        return `
+          <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-semibold text-stone-600 dark:text-stone-300">${col.title}</span>
+              <span class="text-[11px] font-mono text-stone-400">${colItems.length}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${colItems.length === 0 ? `<div class="text-center py-6 text-xs text-stone-400">Sem artigos</div>` : colItems.map(s => `
+                <div onclick="openEditorialEvaluationModal('${esc(s.numero)}')" class="p-3.5 rounded-xl bg-alabaster dark:bg-stone-900 border border-sand dark:border-stone-800 hover:border-wine cursor-pointer transition-all space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] font-semibold text-wine dark:text-gold">${esc(s.numero)}</span>
+                    <span class="text-[10px] text-stone-400">${esc(s.ciclo)}</span>
+                  </div>
+                  <h4 class="text-xs font-semibold text-ink dark:text-white line-clamp-2">${esc(s.titulo)}</h4>
+                  <div class="text-[11px] text-stone-500 truncate">${esc(s.autores.map(a => a.nome).join(", "))}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function renderDirList(items) {
+  if (items.length === 0) {
+    return `<div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-3xl p-12 text-center text-sm text-stone-400">Nenhuma candidatura encontrada.</div>`;
+  }
+
+  return `
+    <div class="space-y-3">
+      ${items.map(s => {
+        const rev = getReview(s.numero);
+        const st = STATUS_META[rev.status] || STATUS_META.recebido;
+        return `
+          <div class="bg-white dark:bg-[#141312] border border-sand dark:border-stone-800 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-semibold text-wine dark:text-gold">${esc(s.numero)}</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${st.badge}">
+                  <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${st.label}
+                </span>
+                <span class="text-xs text-stone-400">${esc(s.area)} · ${esc(s.ciclo)}</span>
+              </div>
+              <h3 class="text-base font-semibold text-ink dark:text-white">${esc(s.titulo)}</h3>
+              <div class="text-xs text-stone-500">${esc(s.autores.map(a => a.nome).join("; "))} · ${esc(s.email)}</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="openEditorialEvaluationModal('${esc(s.numero)}', 'dados')" class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine">Editar</button>
+              <button onclick="openEmailComposerModal('${esc(s.numero)}')" class="px-3.5 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium hover:border-wine">Email</button>
+              <button onclick="openEditorialEvaluationModal('${esc(s.numero)}', 'parecer')" class="px-4 py-2 rounded-full bg-wine hover:bg-wine-dark text-white text-xs font-medium">Avaliar</button>
+              <button onclick="confirmDeleteSubmission('${esc(s.numero)}', 'comissao')" class="px-3 py-2 rounded-full text-rose-600 hover:bg-rose-50 text-xs">🗑</button>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function openEditorialEvaluationModal(numero, activeTab = "parecer") {
+  const sub = STATE.submissions.find(s => s.numero === numero);
+  if (!sub) return;
+  const rev = getReview(numero);
+  const sc = rev.scores || { originalidade: 0, metodologia: 0, fontes: 0, clareza: 0 };
+
+  openModal(`
+    <div class="p-7 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-sand dark:border-stone-800 pb-4">
+        <div>
+          <span class="font-mono text-xs font-semibold text-wine dark:text-gold">${esc(sub.numero)}</span>
+          <h2 class="text-xl font-semibold text-ink dark:text-white mt-0.5">${esc(sub.titulo)}</h2>
+          <p class="text-xs text-stone-400 mt-0.5">${esc(sub.autores.map(a => a.nome).join(", "))} · ${esc(sub.email)}</p>
+        </div>
+        <button onclick="closeModal()" class="p-1.5 text-stone-400 hover:text-ink">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="openEditorialEvaluationModal('${esc(sub.numero)}', 'parecer')" class="px-4 py-1.5 rounded-full text-xs font-medium ${activeTab === 'parecer' ? 'bg-wine text-white' : 'bg-alabaster dark:bg-stone-900 text-stone-500'}">Decisão &amp; Parecer</button>
+        <button type="button" onclick="openEditorialEvaluationModal('${esc(sub.numero)}', 'dados')" class="px-4 py-1.5 rounded-full text-xs font-medium ${activeTab === 'dados' ? 'bg-wine text-white' : 'bg-alabaster dark:bg-stone-900 text-stone-500'}">Editar Dados</button>
+      </div>
+
+      ${activeTab === "parecer" ? `
+        <div class="p-4 rounded-2xl bg-alabaster dark:bg-stone-900/60 border border-sand dark:border-stone-800 space-y-2 text-xs text-stone-600 dark:text-stone-300">
+          <p class="leading-relaxed">${esc(sub.resumo)}</p>
+          ${(sub.fileUrl || sub.fileLink) ? `<a href="${esc(sub.fileUrl || sub.fileLink)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 font-medium text-wine dark:text-gold underline">Abrir Link do Manuscrito ↗</a>` : ""}
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Estado Editorial</label>
+            <select id="eval-status" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs font-medium">
+              ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${rev.status === k ? "selected" : ""}>${v.label}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Revisores</label>
+            <input id="eval-revisores" type="text" value="${esc((rev.revisores || []).join(", "))}" placeholder="Prof. A, Inv. B" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          </div>
+          <div>
+            <label class="block text-[11px] text-stone-400 mb-1">Páginas</label>
+            <input id="eval-paginas" type="text" value="${esc(sub.paginas || "")}" placeholder="pp. 14–39" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          ${[["originalidade", "Originalidade"], ["metodologia", "Metodologia"], ["fontes", "Fontes"], ["clareza", "Clareza"]].map(([key, label]) => `
+            <div>
+              <label class="block text-[11px] text-stone-400 mb-1">${label}</label>
+              <select id="sc-${key}" class="w-full px-2.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+                ${[0, 1, 2, 3, 4, 5].map(v => `<option value="${v}" ${sc[key] === v ? "selected" : ""}>${v === 0 ? "N/A" : `${v} ★`}</option>`).join("")}
+              </select>
+            </div>
+          `).join("")}
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-wine dark:text-gold mb-1">Parecer para o Autor</label>
+          <textarea id="eval-comment" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-sm">${esc(rev.comment || "")}</textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-stone-400 mb-1">Notas Internas</label>
+          <textarea id="eval-internal" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(rev.internalNote || "")}</textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-sand dark:border-stone-800">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-full border border-sand dark:border-stone-700 text-xs font-medium">Cancelar</button>
+          <button onclick="saveEditorialDecision('${esc(sub.numero)}')" class="px-6 py-2 rounded-full bg-wine text-white text-xs font-medium">Guardar ✓</button>
+        </div>
+      ` : `
+        <div class="space-y-3">
+          <input id="edit-art-titulo" type="text" value="${esc(sub.titulo)}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-sm">
+          <input id="edit-art-subtitulo" type="text" value="${esc(sub.subtitulo || "")}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          <textarea id="edit-art-autores" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(sub.autores.map(a => `${a.nome} | ${a.afiliacao || "FLUL"}`).join("\n"))}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="edit-art-area" class="px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${AREAS.map(a => `<option value="${a}" ${sub.area === a ? "selected" : ""}>${a}</option>`).join("")}</select>
+            <select id="edit-art-tipologia" class="px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${TIPOLOGIAS.map(t => `<option value="${t}" ${sub.tipologia === t ? "selected" : ""}>${t}</option>`).join("")}</select>
+            <select id="edit-art-ciclo" class="px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${CICLOS.map(c => `<option value="${c}" ${sub.ciclo === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+            <input id="edit-art-email" type="email" value="${esc(sub.email)}" class="px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          </div>
+          <input id="edit-art-link" type="url" value="${esc(sub.fileUrl || sub.fileLink || "")}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          <textarea id="edit-art-resumo" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(sub.resumo)}</textarea>
+          <input id="edit-art-keywords" type="text" value="${esc(sub.keywords.join(", "))}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full border border-sand text-xs">Cancelar</button>
+            <button onclick="saveFullArticleEdit('${esc(sub.numero)}', 'Comissão Editorial')" class="px-5 py-2 rounded-full bg-wine text-white text-xs font-medium">Guardar ✓</button>
+          </div>
+        </div>
+      `}
+    </div>
+  `, "max-w-2xl");
+}
+
+async function saveEditorialDecision(numero) {
+  const status = document.getElementById("eval-status").value;
+  const revsRaw = document.getElementById("eval-revisores").value;
+  const paginas = document.getElementById("eval-paginas").value.trim();
+  const comment = document.getElementById("eval-comment").value.trim();
+  const internalNote = document.getElementById("eval-internal").value.trim();
+
+  const scores = {
+    originalidade: Number(document.getElementById("sc-originalidade").value),
+    metodologia: Number(document.getElementById("sc-metodologia").value),
+    fontes: Number(document.getElementById("sc-fontes").value),
+    clareza: Number(document.getElementById("sc-clareza").value)
+  };
+
+  const revisores = revsRaw.split(",").map(x => x.trim()).filter(Boolean);
+  const sub = STATE.submissions.find(s => s.numero === numero);
+  if (sub) sub.paginas = paginas;
+
+  const rev = getReview(numero);
+  const prevComment = (rev.comment || "").trim();
+  const now = Date.now();
+  const actor = STATE.fb.userEmail ? `Comissão Editorial (${STATE.fb.userEmail})` : "Comissão Editorial";
+
+  if (!Array.isArray(rev.observationsHist)) rev.observationsHist = [];
+  if (comment && comment !== prevComment) {
+    rev.observationsHist.push({ t: now, author: actor, status, text: comment });
+  }
+
+  rev.status = status;
+  rev.revisores = revisores;
+  rev.scores = scores;
+  rev.comment = comment;
+  rev.internalNote = internalNote;
+  rev.hist.push({
+    s: status,
+    t: now,
+    by: actor,
+    note: comment || `Estado atualizado para ${STATUS_META[status]?.label || status}.`
+  });
+  STATE.reviews[numero] = rev;
+
+  if (STATE.fb.connected && STATE.fb.db) {
+    try {
+      const { doc, setDoc, updateDoc } = STATE.fb.fs;
+      await updateDoc(doc(STATE.fb.db, "candidaturas", numero), { paginas });
+      await setDoc(doc(STATE.fb.db, "reviews", numero), rev);
+    } catch (e) {}
+  }
+
+  persistAll();
+  closeModal();
+  toast(`Decisão guardada para ${numero}.`, "success");
+  render();
+}
+
+function openAuthorEditModal(numero) {
+  const sub = STATE.submissions.find(s => s.numero === numero) || (STATE.lookupResults || []).find(s => s.numero === numero);
+  if (!sub) return;
+  openModal(`
+    <div class="p-7 sm:p-8 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-4 border-b border-sand dark:border-stone-800 pb-4">
+        <div>
+          <span class="font-mono text-xs font-semibold text-wine dark:text-gold">${esc(sub.numero)}</span>
+          <h2 class="text-xl font-semibold text-ink dark:text-white mt-0.5">Alterar Candidatura</h2>
+        </div>
+        <button onclick="closeModal()" class="p-1.5 text-stone-400">✕</button>
+      </div>
+      <div class="space-y-3">
+        <input id="edit-art-titulo" type="text" value="${esc(sub.titulo)}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-sm">
+        <input id="edit-art-subtitulo" type="text" value="${esc(sub.subtitulo || "")}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+        <textarea id="edit-art-autores" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(sub.autores.map(a => `${a.nome} | ${a.afiliacao || "FLUL"}`).join("\n"))}</textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="edit-art-area" class="px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${AREAS.map(a => `<option value="${a}" ${sub.area === a ? "selected" : ""}>${a}</option>`).join("")}</select>
+          <select id="edit-art-tipologia" class="px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${TIPOLOGIAS.map(t => `<option value="${t}" ${sub.tipologia === t ? "selected" : ""}>${t}</option>`).join("")}</select>
+          <select id="edit-art-ciclo" class="px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${CICLOS.map(c => `<option value="${c}" ${sub.ciclo === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+          <input id="edit-art-email" type="email" value="${esc(sub.email)}" class="px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+        </div>
+        <input id="edit-art-link" type="url" value="${esc(sub.fileUrl || sub.fileLink || "")}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+        <textarea id="edit-art-resumo" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(sub.resumo)}</textarea>
+        <input id="edit-art-keywords" type="text" value="${esc(sub.keywords.join(", "))}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-sand dark:border-stone-800">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-full border border-sand text-xs font-medium">Cancelar</button>
+        <button onclick="saveFullArticleEdit('${esc(sub.numero)}', 'Autor')" class="px-5 py-2 rounded-full bg-wine text-white text-xs font-medium">Guardar ✓</button>
+      </div>
+    </div>
+  `, "max-w-2xl");
+}
+
+async function saveFullArticleEdit(numero, actorLabel) {
+  const sub = STATE.submissions.find(s => s.numero === numero) || (STATE.lookupResults || []).find(s => s.numero === numero);
+  if (!sub) return;
+  const newTitulo = document.getElementById("edit-art-titulo").value.trim();
+  if (!newTitulo) { toast("O título não pode ficar vazio.", "error"); return; }
+
+  sub.titulo = newTitulo;
+  sub.subtitulo = document.getElementById("edit-art-subtitulo").value.trim();
+  sub.area = document.getElementById("edit-art-area").value;
+  sub.tipologia = document.getElementById("edit-art-tipologia").value;
+  sub.ciclo = document.getElementById("edit-art-ciclo").value;
+  sub.email = document.getElementById("edit-art-email").value.trim().toLowerCase();
+  const newLink = document.getElementById("edit-art-link").value.trim();
+  sub.fileUrl = newLink;
+  sub.fileLink = newLink;
+  sub.resumo = document.getElementById("edit-art-resumo").value.trim();
+  const newKeywords = document.getElementById("edit-art-keywords").value.split(",").map(x => x.trim()).filter(Boolean);
+  if (newKeywords.length) sub.keywords = newKeywords;
+  const autoresLines = document.getElementById("edit-art-autores").value.split("\n").map(l => l.trim()).filter(Boolean);
+  if (autoresLines.length) {
+    sub.autores = autoresLines.map(l => {
+      const parts = l.split("|");
+      return { nome: parts[0].trim(), afiliacao: (parts[1] || "FLUL").trim(), orcid: "" };
+    });
+  }
+
+  const rev = getReview(numero);
+  rev.hist.push({ s: rev.status, t: Date.now(), by: actorLabel, note: `Dados atualizados por ${actorLabel}.` });
+  STATE.reviews[numero] = rev;
+
+  if (STATE.fb.connected && STATE.fb.db) {
+    try {
+      const { doc, setDoc } = STATE.fb.fs;
+      await setDoc(doc(STATE.fb.db, "candidaturas", numero), sub);
+      await setDoc(doc(STATE.fb.db, "reviews", numero), rev);
+    } catch (e) {}
+  }
+
+  persistAll();
+  closeModal();
+  toast("Candidatura atualizada!", "success");
+  if (STATE.view === "consultar") performLookup();
+  else render();
+}
+
+function confirmDeleteSubmission(numero, origin) {
+  const sub = STATE.submissions.find(s => s.numero === numero) || (STATE.lookupResults || []).find(s => s.numero === numero);
+  if (!sub) return;
+  openModal(`
+    <div class="p-7 space-y-4">
+      <h3 class="text-xl font-semibold text-ink dark:text-white">Eliminar Candidatura ${esc(sub.numero)}?</h3>
+      <p class="text-sm text-stone-500">Esta ação eliminará definitivamente o artigo <strong>"${esc(sub.titulo)}"</strong>.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-full border border-sand text-xs font-medium">Cancelar</button>
+        <button onclick="executeDeleteSubmission('${esc(sub.numero)}')" class="px-5 py-2 rounded-full bg-rose-600 text-white text-xs font-medium">Eliminar</button>
+      </div>
+    </div>
+  `);
+}
+
+async function executeDeleteSubmission(numero) {
+  STATE.submissions = STATE.submissions.filter(s => s.numero !== numero);
+  delete STATE.reviews[numero];
+  if (Array.isArray(STATE.lookupResults)) STATE.lookupResults = STATE.lookupResults.filter(s => s.numero !== numero);
+  if (STATE.fb.connected && STATE.fb.db) {
+    try {
+      const { doc, deleteDoc } = STATE.fb.fs;
+      if (deleteDoc) {
+        await deleteDoc(doc(STATE.fb.db, "candidaturas", numero));
+        await deleteDoc(doc(STATE.fb.db, "reviews", numero));
+      }
+    } catch (e) {}
+  }
+  persistAll();
+  closeModal();
+  toast(`Candidatura ${numero} eliminada.`, "info");
+  render();
+}
+
+function openEmailComposerModal(numero) {
+  const sub = STATE.submissions.find(s => s.numero === numero);
+  if (!sub) return;
+  const rev = getReview(numero);
+  const authorName = sub.autores[0]?.nome || "Investigador(a)";
+  const revTitle = STATE.cms.brand.title;
+  const subj = `[${STATE.cms.brand.footerBrand}] Atualização Editorial — ${sub.numero}`;
+  const body = `Caro(a) ${authorName},\n\nRelativamente ao artigo "${sub.titulo}" (${sub.numero}) submetido à ${revTitle}:\n\n${rev.comment || "A sua candidatura encontra-se em apreciação pela Comissão Editorial."}\n\nCom os melhores cumprimentos,\nA Direção Editorial — ${STATE.cms.brand.footerBrand}`;
+
+  openModal(`
+    <div class="p-7 space-y-4">
+      <div class="flex items-center justify-between border-b border-sand dark:border-stone-800 pb-3">
+        <h3 class="text-lg font-semibold text-ink dark:text-white">Notificar ${esc(sub.email)}</h3>
+        <button onclick="closeModal()" class="text-stone-400">✕</button>
+      </div>
+      <input id="mail-subj" type="text" value="${esc(subj)}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs font-medium">
+      <textarea id="mail-body" rows="7" class="w-full px-3.5 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(body)}</textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="copyText(document.getElementById('mail-body').value, 'Email')" class="px-4 py-2 rounded-full border border-sand text-xs font-medium">Copiar</button>
+        <a href="mailto:${esc(sub.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}" class="px-5 py-2 rounded-full bg-wine text-white text-xs font-medium">Abrir Email ↗</a>
+      </div>
+    </div>
+  `, "max-w-xl");
+}
+
+function openCallSettingsModal() {
+  const cfg = STATE.config;
+  const dtLocal = cfg.prazo.slice(0, 16);
+  openModal(`
+    <div class="p-7 space-y-4">
+      <div class="flex items-center justify-between border-b border-sand dark:border-stone-800 pb-3">
+        <h3 class="text-lg font-semibold text-ink dark:text-white">Configuração da Chamada</h3>
+        <button onclick="closeModal()" class="text-stone-400">✕</button>
+      </div>
+      <input id="cfg-edicao" type="text" value="${esc(cfg.edicao)}" class="w-full px-3.5 py-2.5 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+      <div class="grid grid-cols-2 gap-3">
+        <input id="cfg-prazo" type="datetime-local" value="${dtLocal}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+        <input id="cfg-pin" type="text" value="${esc(cfg.pinDirecao)}" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs font-mono">
+      </div>
+      <label class="flex items-center gap-2.5 text-xs cursor-pointer">
+        <input id="cfg-aberta" type="checkbox" ${cfg.aberta ? "checked" : ""} class="accent-wine">
+        <span>Receção de submissões ativa</span>
+      </label>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-full border border-sand text-xs">Cancelar</button>
+        <button onclick="saveCallSettings()" class="px-5 py-2 rounded-full bg-wine text-white text-xs font-medium">Guardar</button>
+      </div>
+    </div>
+  `);
+}
+
+async function saveCallSettings() {
+  STATE.config.edicao = document.getElementById("cfg-edicao").value.trim() || STATE.config.edicao;
+  const pVal = document.getElementById("cfg-prazo").value;
+  if (pVal) STATE.config.prazo = pVal + ":00";
+  STATE.config.pinDirecao = document.getElementById("cfg-pin").value.trim() || "2026";
+  STATE.config.aberta = document.getElementById("cfg-aberta").checked;
+  if (STATE.fb.connected && STATE.fb.db) {
+    try {
+      const { doc, setDoc } = STATE.fb.fs;
+      await setDoc(doc(STATE.fb.db, "config", "chamada"), { edicao: STATE.config.edicao, prazo: STATE.config.prazo, aberta: STATE.config.aberta });
+    } catch (e) {}
+  }
+  persistAll();
+  closeModal();
+  toast("Definições atualizadas.", "success");
+  render();
+}
+
+function exportCSV() {
+  const headers = ["Codigo", "Data", "Titulo", "Autores", "Email", "Ciclo", "Area", "Tipologia", "Estado", "Link"];
+  const rows = STATE.submissions.map(s => {
+    const r = getReview(s.numero);
+    return [
+      s.numero, new Date(s.criado).toISOString().slice(0, 10),
+      `"${(s.titulo || "").replace(/"/g, '""')}"`,
+      `"${s.autores.map(a => a.nome).join("; ").replace(/"/g, '""')}"`,
+      s.email, s.ciclo, s.area, s.tipologia,
+      STATUS_META[r.status]?.label || r.status,
+      `"${(s.fileUrl || s.fileLink || "").replace(/"/g, '""')}"`
+    ].join(",");
+  });
+  const blob = new Blob(["\uFEFF" + [headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `NEH_FLUL_Submissoes_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), config: STATE.config, cms: STATE.cms, submissions: STATE.submissions, reviews: STATE.reviews }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `NEH_FLUL_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function renderCustomButtonsList(buttons, compact = false) {
+  if (!Array.isArray(buttons) || buttons.length === 0) return "";
+  return buttons.map(btn => {
+    const variantCls = btn.variant === "wine"
+      ? "bg-wine hover:bg-wine-dark text-white"
+      : btn.variant === "gold"
+        ? "bg-gold hover:opacity-90 text-white"
+        : "border border-sand dark:border-stone-700 hover:border-wine text-ink dark:text-stone-100";
+    const padCls = compact ? "px-3 py-1.5 text-xs" : "px-6 py-3.5 text-sm";
+    if (btn.actionType === "page") {
+      return `<button type="button" onclick="navigate('${esc(btn.target)}')" class="inline-flex items-center gap-2 ${padCls} rounded-full font-medium transition-all ${variantCls}"><span>${esc(btn.label)}</span></button>`;
+    }
+    return `<a href="${esc(btn.target || "#")}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 ${padCls} rounded-full font-medium transition-all ${variantCls}"><span>${esc(btn.label)}</span><span>↗</span></a>`;
+  }).join("");
+}
+
+function renderDynamicBlocksForPage(pageKey) {
+  const blocks = (STATE.cms.pageBlocks && STATE.cms.pageBlocks[pageKey]) || [];
+  const canEdit = Boolean(STATE.editorMode && STATE.liveEditMode);
+
+  const blocksHtml = blocks.map((b, idx) => {
+    if (b.hidden && !canEdit) return "";
+    const editBar = canEdit ? `
+      <div class="flex items-center justify-between gap-2 px-5 py-2 bg-amber-50 dark:bg-amber-950/60 border-b border-gold/40 text-xs">
+        <span class="font-semibold text-wine dark:text-gold">Bloco #${idx + 1} (${esc(b.type)})</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="openBlockEditorModal('${esc(pageKey)}', ${idx})" class="px-2.5 py-1 rounded-full bg-wine text-white">Editar</button>
+          <button type="button" onclick="deletePageBlock('${esc(pageKey)}', ${idx})" class="px-2 py-1 rounded-full bg-rose-600 text-white">🗑</button>
+        </div>
+      </div>
+    ` : "";
+
+    let inner = "";
+    const btnsHtml = renderCustomButtonsList(b.buttons || []);
+    const bgCls = b.style === "wine"
+      ? "bg-wine text-white border-wine"
+      : b.style === "gold"
+        ? "bg-gold-soft border-gold/30 text-ink dark:text-white"
+        : "bg-white dark:bg-[#141312] border-sand dark:border-stone-800 text-ink dark:text-white";
+
+    if (b.type === "hero_banner") {
+      inner = `
+        <div class="p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-4">
+          ${b.eyebrow ? `<span class="text-[11px] font-semibold uppercase tracking-widest ${b.style === "wine" ? "text-gold-light" : "text-gold"}">${esc(b.eyebrow)}</span>` : ""}
+          ${b.title ? `<h2 class="text-2xl sm:text-3xl font-semibold">${esc(b.title)}</h2>` : ""}
+          ${b.content ? `<p class="text-sm opacity-90 leading-relaxed whitespace-pre-line">${esc(b.content)}</p>` : ""}
+          ${btnsHtml ? `<div class="flex flex-wrap items-center justify-center gap-3 pt-2">${btnsHtml}</div>` : ""}
+        </div>
+      `;
+    } else if (b.type === "cards_grid") {
+      const cols = Number(b.columns) === 2 ? "md:grid-cols-2" : Number(b.columns) === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
+      inner = `
+        <div class="p-7 sm:p-9 space-y-6">
+          ${b.title ? `<h2 class="text-2xl font-semibold">${esc(b.title)}</h2>` : ""}
+          <div class="grid ${cols} gap-5">
+            ${(b.cards || []).map(c => `
+              <div class="p-5 rounded-2xl bg-alabaster/70 dark:bg-stone-900/50 border border-sand dark:border-stone-800 space-y-2">
+                ${c.badge ? `<span class="text-[11px] font-semibold text-wine dark:text-gold">${esc(c.badge)}</span>` : ""}
+                <h3 class="text-base font-semibold">${esc(c.title)}</h3>
+                <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 leading-relaxed">${esc(c.text)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    } else {
+      inner = `
+        <div class="p-7 sm:p-9 space-y-3">
+          ${b.eyebrow ? `<span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${esc(b.eyebrow)}</span>` : ""}
+          ${b.title ? `<h2 class="text-2xl font-semibold">${esc(b.title)}</h2>` : ""}
+          ${b.content ? `<div class="text-sm opacity-85 leading-relaxed whitespace-pre-line">${esc(b.content)}</div>` : ""}
+          ${btnsHtml ? `<div class="flex flex-wrap items-center gap-3 pt-2">${btnsHtml}</div>` : ""}
+        </div>
+      `;
+    }
+
+    return `<section class="mt-12 rounded-3xl border shadow-subtle overflow-hidden ${bgCls}">${editBar}${inner}</section>`;
+  }).join("");
+
+  const addSectionBar = canEdit ? `
+    <div class="mt-12 p-5 rounded-3xl border border-dashed border-gold bg-gold-soft/40 flex flex-wrap items-center justify-between gap-3">
+      <span class="text-xs font-semibold text-wine dark:text-gold">Adicionar Secção nesta Página:</span>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="addPageBlock('${esc(pageKey)}', 'rich_text')" class="px-3.5 py-1.5 rounded-full bg-wine text-white text-xs font-medium">+ Texto</button>
+        <button type="button" onclick="addPageBlock('${esc(pageKey)}', 'cards_grid')" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-stone-800 border border-sand text-xs font-medium">+ Cartões</button>
+        <button type="button" onclick="addPageBlock('${esc(pageKey)}', 'hero_banner')" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-stone-800 border border-sand text-xs font-medium">+ Banner</button>
+      </div>
+    </div>
+  ` : "";
+
+  return blocksHtml + addSectionBar;
+}
+
+function renderCustomPage(slug) {
+  const page = (STATE.cms.customPages || []).find(p => p.slug === slug);
+  if (!page) return renderHome();
+  return `
+    <div class="space-y-8">
+      <div class="border-b border-sand dark:border-stone-800 pb-8">
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-gold">${esc(page.eyebrow || "Secção")}</span>
+        <h1 class="text-3xl sm:text-4xl font-semibold text-ink dark:text-white mt-1.5">${esc(page.title)}</h1>
+        ${page.subtitle ? `<p class="text-sm text-stone-500 mt-2 max-w-2xl">${esc(page.subtitle)}</p>` : ""}
+      </div>
+      ${renderDynamicBlocksForPage(`page:${slug}`)}
+    </div>
+  `;
+}
+
+function createDefaultBlock(type) {
+  const id = "blk_" + Date.now();
+  if (type === "cards_grid") {
+    return {
+      id, type, style: "default", columns: 3, title: "Equipa Editorial",
+      cards: [
+        { badge: "Direção", title: "Direção Executiva", text: "Coordenação geral do calendário editorial." },
+        { badge: "Científica", title: "Conselho Científico", text: "Triagem formal e validação académica." },
+        { badge: "Edição", title: "Revisão & Paginação", text: "Normalização bibliográfica e edição digital." }
+      ],
+      buttons: []
+    };
+  }
+  if (type === "hero_banner") {
+    return { id, type, style: "wine", eyebrow: "Destaque", title: "Colóquio de Jovens Historiadores", content: "Sessões de apresentação dos artigos publicados.", buttons: [] };
+  }
+  return { id, type: "rich_text", style: "default", eyebrow: "Secção", title: "Título da Secção", content: "Conteúdo informativo.", buttons: [] };
+}
+
+function addPageBlock(pageKey, type) {
+  if (!STATE.cms.pageBlocks) STATE.cms.pageBlocks = {};
+  if (!Array.isArray(STATE.cms.pageBlocks[pageKey])) STATE.cms.pageBlocks[pageKey] = [];
+  STATE.cms.pageBlocks[pageKey].push(createDefaultBlock(type));
+  persistAll();
+  render();
+  openBlockEditorModal(pageKey, STATE.cms.pageBlocks[pageKey].length - 1);
+}
+
+function deletePageBlock(pageKey, idx) {
+  STATE.cms.pageBlocks?.[pageKey]?.splice(idx, 1);
+  persistAll();
+  render();
+}
+
+function openBlockEditorModal(pageKey, idx) {
+  const blk = STATE.cms.pageBlocks?.[pageKey]?.[idx];
+  if (!blk) return;
+  openModal(`
+    <div class="p-7 space-y-4">
+      <div class="flex items-center justify-between border-b border-sand dark:border-stone-800 pb-3">
+        <h3 class="text-lg font-semibold text-ink dark:text-white">Editar Bloco</h3>
+        <button onclick="closeModal()" class="text-stone-400">✕</button>
+      </div>
+      <select id="blk-style" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+        <option value="default" ${blk.style === "default" ? "selected" : ""}>Cartão Neutro</option>
+        <option value="wine" ${blk.style === "wine" ? "selected" : ""}>Destaque Bordô</option>
+        <option value="gold" ${blk.style === "gold" ? "selected" : ""}>Destaque Ouro</option>
+      </select>
+      <input id="blk-eyebrow" type="text" value="${esc(blk.eyebrow || "")}" placeholder="Etiqueta superior" class="w-full px-3 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">
+      <input id="blk-title" type="text" value="${esc(blk.title || "")}" placeholder="Título" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-sm font-medium">
+      <textarea id="blk-content" rows="4" placeholder="Conteúdo" class="w-full px-3.5 py-2 rounded-xl border border-sand dark:border-stone-800 bg-alabaster dark:bg-stone-900 text-xs">${esc(blk.content || "")}</textarea>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-full border border-sand text-xs">Cancelar</button>
+        <button onclick="saveBlockEditorModal('${esc(pageKey)}', ${idx})" class="px-5 py-2 rounded-full bg-wine text-white text-xs font-medium">Guardar</button>
+      </div>
+    </div>
+  `);
+}
+
+function saveBlockEditorModal(pageKey, idx) {
+  const blk = STATE.cms.pageBlocks?.[pageKey]?.[idx];
+  if (!blk) return;
+  blk.style = document.getElementById("blk-style")?.value || "default";
+  blk.eyebrow = document.getElementById("blk-eyebrow")?.value || "";
+  blk.title = document.getElementById("blk-title")?.value || "";
+  blk.content = document.getElementById("blk-content")?.value || "";
+  persistAll();
+  closeModal();
+  render();
+}
+
+function toggleInlineLiveEdit() {
+  STATE.liveEditMode = !STATE.liveEditMode;
+  if (STATE.liveEditMode && STATE.view === "direcao") STATE.view = "home";
+  render();
+}
+
+function attachInlineLiveEditors() {
+  const existingBar = document.getElementById("live-cms-floating-bar");
+  if (!STATE.editorMode || !STATE.liveEditMode) {
+    if (existingBar) existingBar.remove();
+    return;
+  }
+  if (!existingBar) {
+    const bar = document.createElement("div");
+    bar.id = "live-cms-floating-bar";
+    bar.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2.5 rounded-full bg-stone-900 text-white shadow-floating text-xs no-print";
+    bar.innerHTML = `
+      <span class="font-medium text-gold-light">Edição Visual Ativa</span>
+      <button type="button" onclick="saveCMSChanges()" class="px-3 py-1 rounded-full bg-emerald-600 text-white font-medium">Guardar ✓</button>
+      <button type="button" onclick="STATE.liveEditMode=false; navigate('direcao');" class="px-3 py-1 rounded-full bg-wine text-white font-medium">Painel</button>
+    `;
+    document.body.appendChild(bar);
+  }
+  const textMap = [["#hdr-title", "brand.title"], ["#hdr-subtitle", "brand.subtitle"], ["#ftr-desc", "brand.footerDesc"]];
+  textMap.forEach(([sel, path]) => { const el = document.querySelector(sel); if (el) el.setAttribute("data-cms-path", path); });
+  document.querySelectorAll("[data-cms-path]").forEach(el => {
+    el.setAttribute("contenteditable", "true");
+    el.oninput = () => updateCMS(el.getAttribute("data-cms-path"), el.textContent.trim(), false, false);
+    el.onblur = () => { persistAll(); renderChrome(); };
+  });
+}
+
+function render() {
+  renderChrome();
+  const app = document.getElementById("app");
+  if (STATE.view.startsWith("page:")) app.innerHTML = renderCustomPage(STATE.view.slice(5));
+  else if (STATE.view === "submeter") app.innerHTML = renderSubmeter();
+  else if (STATE.view === "consultar") app.innerHTML = renderConsultar();
+  else if (STATE.view === "arquivo") app.innerHTML = renderArquivo();
+  else if (STATE.view === "regulamento") app.innerHTML = renderRegulamento();
+  else if (STATE.view === "direcao") app.innerHTML = renderDirecao();
+  else app.innerHTML = renderHome();
+  attachInlineLiveEditors();
+}
+
+async function subscribeDirectionRealtime() {
+  if (!STATE.fb.connected || !STATE.fb.db) return;
+  if (STATE.fb.unsubDir) STATE.fb.unsubDir();
+  const { collection, onSnapshot } = STATE.fb.fs;
+  const unsub1 = onSnapshot(collection(STATE.fb.db, "candidaturas"), snap => {
+    const arr = [];
+    snap.forEach(d => arr.push(d.data()));
+    arr.sort((a, b) => (b.criado || 0) - (a.criado || 0));
+    STATE.submissions = arr;
+    if (STATE.view === "direcao") render();
+  }, () => {});
+  const unsub2 = onSnapshot(collection(STATE.fb.db, "reviews"), snap => {
+    const map = {};
+    snap.forEach(d => { map[d.id] = d.data(); });
+    STATE.reviews = map;
+    if (STATE.view === "direcao") render();
+  }, () => {});
+  STATE.fb.unsubDir = () => { unsub1(); unsub2(); };
+}
+
+async function initFirebaseIfConfigured() {
+  if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.trim() === "") return;
+  try {
+    const [{ initializeApp }, fs, st, au] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
+    ]);
+    const app = initializeApp(firebaseConfig);
+    STATE.fb.db = fs.getFirestore(app);
+    STATE.fb.storage = st.getStorage(app);
+    STATE.fb.auth = au.getAuth(app);
+    STATE.fb.fs = fs;
+    STATE.fb.st = st;
+    STATE.fb.au = au;
+    STATE.fb.enabled = true;
+    STATE.fb.connected = true;
+
+    const [cfgSnap, cmsSnap] = await Promise.all([
+      fs.getDoc(fs.doc(STATE.fb.db, "config", "chamada")).catch(() => null),
+      fs.getDoc(fs.doc(STATE.fb.db, "config", "cms")).catch(() => null)
+    ]);
+    if (cfgSnap && cfgSnap.exists()) STATE.config = { ...STATE.config, ...cfgSnap.data() };
+    if (cmsSnap && cmsSnap.exists()) {
+      const fbCms = cmsSnap.data();
+      if (fbCms.home) {
+        if (fbCms.home.heroTitlePrefix === "Tem um artigo ciêntífico?") fbCms.home.heroTitlePrefix = "Tem um artigo científico?";
+        if (fbCms.home.badgeClosed === "Chamada Encerrada babab") fbCms.home.badgeClosed = "Chamada Encerrada";
+      }
+      if (fbCms.brand && fbCms.brand.title === 'Revista"História em Movimento"') {
+        fbCms.brand.title = 'Revista "História em Movimento"';
+      }
+      STATE.cms = mergeCMS(fbCms);
+    }
+
+    const pubQ = fs.query(fs.collection(STATE.fb.db, "reviews"), fs.where("status", "==", "aceite"));
+    const pubRevSnap = await fs.getDocs(pubQ).catch(() => null);
+    if (pubRevSnap) {
+      const acceptedSubs = [];
+      for (const rDoc of pubRevSnap.docs) {
+        STATE.reviews[rDoc.id] = rDoc.data();
+        const sSnap = await fs.getDoc(fs.doc(STATE.fb.db, "candidaturas", rDoc.id)).catch(() => null);
+        if (sSnap && sSnap.exists()) acceptedSubs.push(sSnap.data());
+      }
+      if (acceptedSubs.length > 0) STATE.submissions = acceptedSubs;
+    }
+
+    au.onAuthStateChanged(STATE.fb.auth, async user => {
+      if (user) {
+        STATE.editorMode = true;
+        STATE.fb.userEmail = user.email || "";
+        await subscribeDirectionRealtime();
+      } else {
+        STATE.editorMode = false;
+        STATE.fb.userEmail = "";
+      }
+      render();
+    });
+
+    render();
+  } catch (err) {
+    console.warn("Firebase não inicializado:", err);
+  }
+}
+
+loadLocalState();
+render();
+initFirebaseIfConfigured();
+setInterval(() => { if (STATE.view === "home") render(); }, 30000);
+</script>
+<script>
+/* NEH: painel editorial completo e correções de segurança. Carregar no fim do <body>. */
+(() => {
+const LABELS = { home: "Página Início", submeter: "Submeter", consultar: "Consultar", arquivo: "Arquivo", nav: "Menu", brand: "Marca e rodapé", regulamento: "Regulamento e FAQ", etapas: "Etapas", checklistItems: "Requisitos", faqs: "Perguntas frequentes", sec1Items: "Secção 1: pontos", sec2Items: "Secção 2: pontos", title: "Título", subtitle: "Subtítulo", eyebrow: "Antetítulo", desc: "Descrição", num: "Número", q: "Pergunta", a: "Resposta", declaration: "Declaração de originalidade" };
+const SECTIONS = { home: ["home"], paginas: ["submeter", "consultar", "arquivo", "nav", "brand"], normas: ["regulamento"] };
+const at = (obj, path) => path.split(".").reduce((o, k) => o[k], obj);
+
+function field(path, key, val) {
+  if (Array.isArray(val)) return `<fieldset class="space-y-2 border-t border-sand pt-3"><legend class="text-sm font-semibold">${esc(LABELS[key] || key)}</legend>
+    ${val.map((it, i) => `<div class="flex gap-2"><div class="flex-1 space-y-1">${typeof it === "string" ? field(`${path}.${i}`, "", it) : Object.entries(it).map(([k, v]) => field(`${path}.${i}.${k}`, k, v)).join("")}</div><button type="button" aria-label="Remover" onclick="cmsRemove('${path}',${i})" class="text-rose-600 text-xs p-2">✕</button></div>`).join("")}
+    <button type="button" onclick="cmsAdd('${path}')" class="px-3 py-1.5 rounded-full bg-wine text-white text-xs">Adicionar</button></fieldset>`;
+  if (typeof val !== "string" || key === "pdfDataUrl") return "";
+  return `<label class="block text-[11px] text-stone-400">${esc(LABELS[key] || key)}<textarea rows="${val.length > 70 ? 3 : 1}" oninput="updateCMS('${path}', this.value, ${path.startsWith("brand.")})" class="w-full px-3 py-2 rounded-xl border border-sand bg-alabaster dark:bg-stone-900 text-xs">${esc(val)}</textarea></label>`;
+}
+window.cmsAdd = path => {
+  const model = at(getDefaultCMS(), path)[0];
+  at(STATE.cms, path).push(typeof model === "string" ? "" : Object.fromEntries(Object.keys(model).map(k => [k, ""])));
+  render();
+};
+window.cmsRemove = (path, i) => { at(STATE.cms, path).splice(i, 1); render(); };
+
+const baseDesign = renderDirecaoDesignCMS;
+renderDirecaoDesignCMS = () => {
+  const html = baseDesign(), list = SECTIONS[STATE.cmsSubTab];
+  if (!list) return html;
+  return html.slice(0, html.indexOf('<div class="bg-white')) + list.map(s => `<div class="bg-white dark:bg-[#141312] border border-sand rounded-3xl p-6 space-y-3"><h3 class="text-lg font-semibold">${LABELS[s]}</h3>${Object.entries(STATE.cms[s]).map(([k, v]) => field(`${s}.${k}`, k, v)).join("")}</div>`).join("");
+};
+const thenSave = fn => (...a) => { fn(...a); saveCMSChanges(); };
+createCustomCMSPage = thenSave(createCustomCMSPage);
+deleteCustomCMSPage = thenSave(deleteCustomCMSPage);
+deletePageBlock = thenSave(deletePageBlock);
+saveBlockEditorModal = thenSave(saveBlockEditorModal);
+resetCMSDefaults = () => { if (confirm("Repor os textos e o design originais? Só fica publicado após Guardar.")) { STATE.cms = mergeCMS(getDefaultCMS()); render(); } };
+
+/* Acesso: apenas com conta, sem PIN */
+const baseAccess = handleDirectionAccess;
+handleDirectionAccess = () => (STATE.editorMode || STATE.fb.connected) ? baseAccess() : toast("Sem ligação ao servidor. Tente novamente dentro de instantes.", "error");
+verifyPin = () => {};
+const baseCall = openCallSettingsModal;
+openCallSettingsModal = () => { baseCall(); document.getElementById("cfg-pin").hidden = true; };
+
+/* Autor não altera nem elimina; só envia versão revista quando pedida */
+const baseEdit = openAuthorEditModal, baseDel = confirmDeleteSubmission, baseCard = renderCandidateDetailCard;
+openAuthorEditModal = n => STATE.editorMode && baseEdit(n);
+confirmDeleteSubmission = (n, o) => STATE.editorMode && baseDel(n, o);
+renderCandidateDetailCard = sub => {
+  const html = baseCard(sub);
+  return STATE.editorMode ? html : html.replace(/<button onclick="(openAuthorEditModal|confirmDeleteSubmission)\([\s\S]*?<\/button>/g, "");
+};
+
+/* Ligações e citações seguras */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (a && /^\s*(javascript|vbscript):/i.test(a.getAttribute("href"))) e.preventDefault();
+}, true);
+const baseArticle = openArticleModal;
+openArticleModal = n => {
+  baseArticle(n);
+  document.querySelectorAll('#modal-root button[onclick^="copyText"]').forEach(b => {
+    const text = b.previousElementSibling.querySelector("span").textContent;
+    b.removeAttribute("onclick");
+    b.onclick = () => copyText(text, "Citação");
+  });
+};
+
+/* Notas internas e revisores em coleção privada; índice de email */
+let fsMod = null;
+STATE.interno = {};
+Object.defineProperty(STATE.fb, "fs", {
+  get: () => fsMod,
+  set: m => {
+    fsMod = { ...m, setDoc: async (ref, data, opts) => {
+      const col = ref.parent.id;
+      if (col === "reviews") {
+        const { internalNote = "", revisores = [] } = data;
+        if (STATE.editorMode) await m.setDoc(m.doc(STATE.fb.db, "interno", ref.id), { internalNote, revisores });
+        return m.setDoc(ref, { ...data, internalNote: "", revisores: [] });
+      }
+      await m.setDoc(ref, data, opts);
+      if (col === "candidaturas") await m.setDoc(m.doc(STATE.fb.db, "indice", data.email), { codigos: m.arrayUnion(data.numero) }, { merge: true }).catch(console.warn);
+    } };
+  }
+});
+const baseReview = getReview;
+getReview = n => STATE.editorMode && STATE.interno[n] ? { ...baseReview(n), ...STATE.interno[n] } : baseReview(n);
+
+const baseSub = subscribeDirectionRealtime;
+subscribeDirectionRealtime = async () => {
+  await baseSub();
+  const { collection, onSnapshot, getDocs, doc, setDoc, arrayUnion } = STATE.fb.fs, db = STATE.fb.db;
+  const stop = onSnapshot(collection(db, "interno"), s => { s.forEach(d => STATE.interno[d.id] = d.data()); if (STATE.view === "direcao") render(); }, () => {});
+  const prev = STATE.fb.unsubDir;
+  STATE.fb.unsubDir = () => { prev(); stop(); STATE.interno = {}; };
+  try { // migração dos registos antigos
+    for (const d of (await getDocs(collection(db, "reviews"))).docs) {
+      const r = d.data();
+      if (r.internalNote || r.revisores?.length) await setDoc(d.ref, r);
+    }
+    for (const d of (await getDocs(collection(db, "candidaturas"))).docs)
+      await setDoc(doc(db, "indice", d.data().email), { codigos: arrayUnion(d.id) }, { merge: true });
+  } catch (e) { toast("Sem permissões: confirme o registo desta conta na coleção «direcao».", "error"); }
+};
+
+const baseLookup = performLookup;
+performLookup = async () => {
+  const q = STATE.lookupQuery.trim().toLowerCase();
+  if (!q.includes("@") || !STATE.fb.db) return baseLookup();
+  const { doc, getDoc } = STATE.fb.fs, found = [];
+  try {
+    const idx = await getDoc(doc(STATE.fb.db, "indice", q));
+    for (const n of idx.data()?.codigos || []) {
+      const [s, r] = await Promise.all([getDoc(doc(STATE.fb.db, "candidaturas", n)), getDoc(doc(STATE.fb.db, "reviews", n))]);
+      if (s.exists() && s.data().email === q) found.push(s.data());
+      if (r.exists()) STATE.reviews[n] = r.data();
+    }
+  } catch (e) { toast("Não foi possível pesquisar.", "error"); }
+  STATE.lookupResults = found;
+  render();
+};
+
+STATE.cms = mergeCMS(STATE.cms);
+render();
+})();
+</script>
 </body>
 </html>

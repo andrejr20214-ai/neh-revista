@@ -1,39 +1,107 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-PT" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Início · História em Movimento</title>
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <header id="site-header" class="site-header"></header>
-  <main id="app" class="wrap main"></main>
-  <footer id="site-footer" class="site-footer"></footer>
-  <script type="module">
-    import { getSiteData, mountChrome, esc } from "./app.js";
-    try {
-      const site = await getSiteData();
-      mountChrome(site, "index.html");
-      const call = site.call || {};
-      document.getElementById("app").innerHTML = `
-        <section class="card">
-          <span class="badge" style="color:var(--gold);font-weight:600">${esc(call.badge || "Chamada Aberta")}</span>
-          <h1 style="margin-top:12px">${esc(call.heroTitle || "Tem um artigo científico?")}</h1>
-          <p>${esc(call.heroLead || "")}</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-            <a class="btn primary" href="./submeter.html">Submeter Artigo</a>
-            <a class="btn" href="./consultar.html">Consultar Estado</a>
-            <a class="btn" href="./arquivo.html">Ver Arquivo</a>
-          </div>
-        </section>
-        <section class="grid-2">
-          <div class="card"><h2>Edição em curso</h2><p>${esc(call.edition || "")} · Prazo: ${esc(call.deadline || "")}</p></div>
-          <div class="card"><h2>Normas</h2><p>Consulte extensão, tipologias e arbitragem em <a href="./regulamento.html">Regulamento</a>.</p></div>
-        </section>`;
-    } catch (err) {
-      document.getElementById("app").innerHTML = `<section class="card"><h1>Erro</h1><p>${esc(err?.message || err)}</p></section>`;
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NEH · Revista & Candidaturas de Artigos — História em Movimento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['var(--font-serif)', 'Fraunces', 'Georgia', 'serif'],
+            sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            alabaster: 'var(--bg-alabaster)',
+            ink: 'var(--text-ink)',
+            wine: {
+              DEFAULT: 'var(--color-wine)',
+              dark: 'var(--color-wine-dark)',
+              light: 'var(--color-wine-light)',
+              soft: 'var(--color-wine-soft)',
+            },
+            gold: {
+              DEFAULT: 'var(--color-gold)',
+              light: 'var(--color-gold-light)',
+              soft: 'var(--color-gold-soft)',
+            },
+            sand: 'var(--border-sand)',
+          },
+          boxShadow: {
+            subtle: '0 1px 2px rgba(24, 22, 20, 0.03)',
+            editorial: '0 4px 20px -2px rgba(24, 22, 20, 0.04)',
+            floating: '0 24px 48px -12px rgba(24, 22, 20, 0.14)',
+          }
+        }
+      }
     }
   </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="min-h-screen flex flex-col transition-colors duration-200 selection:bg-wine selection:text-white">
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs overflow-y-auto"></div>
+
+  <header class="sticky top-0 z-40 bg-alabaster/85 dark:bg-[#0F0E0D]/85 backdrop-blur-md border-b border-sand dark:border-stone-800/80 transition-colors no-print">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <button onclick="navigate('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+          <div id="hdr-logo-box" class="w-10 h-10 rounded-full bg-wine text-white flex flex-col items-center justify-center group-hover:bg-wine-dark transition-colors shrink-0 overflow-hidden">
+            <img id="hdr-logo-img" src="" alt="Logótipo" class="hidden w-full h-full object-contain">
+            <div id="hdr-logo-text-wrap" class="flex flex-col items-center justify-center">
+              <span id="hdr-seal" class="font-editorial font-semibold text-sm leading-none tracking-tight">NEH</span>
+              <span id="hdr-seal-sub" class="text-[7px] uppercase tracking-widest text-gold-light font-semibold mt-0.5">FLUL</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span id="hdr-title" class="font-editorial font-semibold text-base sm:text-[17px] text-ink dark:text-stone-100 leading-tight">História em Movimento</span>
+              <span id="hdr-issn" class="hidden md:inline-block text-[11px] font-medium text-stone-400 dark:text-stone-500 border-l border-sand dark:border-stone-800 pl-2.5 whitespace-nowrap">ISSN 2184-902X</span>
+            </div>
+            <p id="hdr-subtitle" class="text-[11px] text-stone-500 dark:text-stone-400 hidden sm:block mt-0.5">Núcleo de Estudantes de História · FLUL</p>
+          </div>
+        </button>
+
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 whitespace-nowrap"></nav>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-dir-access" onclick="handleDirectionAccess()" aria-label="Acesso Editorial" title="Acesso Editorial" class="p-2.5 rounded-full border transition-all"></button>
+          <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2 rounded-full border border-sand dark:border-stone-800 text-stone-700 dark:text-stone-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-sand dark:border-stone-800 bg-white dark:bg-[#141312] px-5 py-4 space-y-1"></div>
+  </header>
+
+  <main id="app" class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-16"></main>
+
+  <footer class="border-t border-sand dark:border-stone-800/80 mt-24 no-print">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-3">
+            <span id="ftr-brand" class="font-editorial font-semibold text-wine dark:text-gold text-base">NEH · FLUL</span>
+            <span class="text-stone-300 dark:text-stone-700">·</span>
+            <span id="ftr-inst" class="text-xs font-medium text-stone-600 dark:text-stone-400">Faculdade de Letras da Universidade de Lisboa</span>
+          </div>
+          <p id="ftr-desc" class="text-xs text-stone-400 dark:text-stone-500">Alameda da Universidade, 1600-214 Lisboa · Publicação científica estudantil com arbitragem por pares.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <span id="ftr-custom-buttons"></span>
+          <span id="storage-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sand dark:border-stone-800 text-stone-500 dark:text-stone-400"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
 </body>
 </html>

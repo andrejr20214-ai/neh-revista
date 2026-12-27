@@ -12,24 +12,28 @@
   <footer id="site-footer" class="site-footer"></footer>
   <script type="module">
     import { getSiteData, mountChrome, esc } from "./app.js";
-    const site = await getSiteData();
-    mountChrome(site, "index.html");
-    const call = site.call || {};
-    document.getElementById("app").innerHTML = `
-      <section class="card">
-        <span class="badge" style="color:var(--gold);font-weight:600">${esc(call.badge || "Chamada Aberta")}</span>
-        <h1 style="margin-top:12px">${esc(call.heroTitle || "Tem um artigo científico?")}</h1>
-        <p>${esc(call.heroLead || "")}</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
-          <a class="btn primary" href="submeter.html">Submeter Artigo</a>
-          <a class="btn" href="consultar.html">Consultar Estado</a>
-          <a class="btn" href="arquivo.html">Ver Arquivo</a>
-        </div>
-      </section>
-      <section class="grid-2">
-        <div class="card"><h2>Edição em curso</h2><p>${esc(call.edition || "")} · Prazo: ${esc(call.deadline || "")}</p></div>
-        <div class="card"><h2>Normas</h2><p>Consulte extensão, tipologias e arbitragem em <a href="regulamento.html">Regulamento</a>.</p></div>
-      </section>`;
+    try {
+      const site = await getSiteData();
+      mountChrome(site, "index.html");
+      const call = site.call || {};
+      document.getElementById("app").innerHTML = `
+        <section class="card">
+          <span class="badge" style="color:var(--gold);font-weight:600">${esc(call.badge || "Chamada Aberta")}</span>
+          <h1 style="margin-top:12px">${esc(call.heroTitle || "Tem um artigo científico?")}</h1>
+          <p>${esc(call.heroLead || "")}</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+            <a class="btn primary" href="./submeter.html">Submeter Artigo</a>
+            <a class="btn" href="./consultar.html">Consultar Estado</a>
+            <a class="btn" href="./arquivo.html">Ver Arquivo</a>
+          </div>
+        </section>
+        <section class="grid-2">
+          <div class="card"><h2>Edição em curso</h2><p>${esc(call.edition || "")} · Prazo: ${esc(call.deadline || "")}</p></div>
+          <div class="card"><h2>Normas</h2><p>Consulte extensão, tipologias e arbitragem em <a href="./regulamento.html">Regulamento</a>.</p></div>
+        </section>`;
+    } catch (err) {
+      document.getElementById("app").innerHTML = `<section class="card"><h1>Erro</h1><p>${esc(err?.message || err)}</p></section>`;
+    }
   </script>
 </body>
 </html>

@@ -50,6 +50,9 @@ export async function fetchSubmissionsFromFirestore() {
 
 export async function upsertSubmissionToFirestore(sub) {
   const db = getDb();
-  const code = sub.code;
-  await setDoc(doc(db, "candidaturas", code), { ...sub, criado: sub.criado || Date.now() }, { merge: true });
+  await setDoc(
+    doc(db, "candidaturas", sub.code),
+    { ...sub, criado: sub.criado || Date.now() },
+    { merge: true }
+  );
 }

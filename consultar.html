@@ -4,36 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Consultar Estado · História em Movimento</title>
-  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header id="site-header" class="site-header"></header>
   <main id="app" class="wrap main"></main>
   <footer id="site-footer" class="site-footer"></footer>
   <script type="module">
-    import { getSiteData, getSubmissions, mountChrome, STATUS_LABELS, esc } from "./assets/app.js";
-    const site = await getSiteData();
-    const subs = await getSubmissions();
-    mountChrome(site, "consultar.html");
-    document.getElementById("app").innerHTML = `
-      <section class="card">
-        <h1>Consultar Estado</h1>
-        <input id="q" placeholder="Pesquisar por código (NEH-...) ou email">
-        <div id="results" class="grid-2" style="margin-top:18px"></div>
-      </section>`;
-    const renderList = (term = "") => {
-      const k = term.trim().toLowerCase();
-      const rows = k ? subs.filter((s) => s.code.toLowerCase().includes(k) || s.email.toLowerCase().includes(k)) : subs;
-      document.getElementById("results").innerHTML = rows.map((s) => `
-        <article class="card">
-          <span class="badge">${esc(STATUS_LABELS[s.status] || s.status)}</span>
-          <h2 style="margin-top:10px">${esc(s.title)}</h2>
-          <p><strong>${esc(s.code)}</strong> · ${esc(s.area || "")}</p>
-          <p style="margin-top:8px">${esc(s.note || "")}</p>
-        </article>`).join("") || `<p>Sem resultados.</p>`;
-    };
-    renderList();
-    document.getElementById("q").addEventListener("input", (e) => renderList(e.target.value));
+    import { getSiteData, getSubmissions, mountChrome, STATUS_LABELS, esc } from "./app.js";
+    try {
+      const site = await getSiteData();
+      const subs = await getSubmissions();
+      mountChrome(site, "consultar.html");
+      document.getElementById("app").innerHTML = `
+        <section class="card">
+          <h1>Consultar Estado</h1>
+          <input id="q" placeholder="Pesquisar por código (NEH-...) ou email">
+          <div id="results" class="grid-2" style="margin-top:18px"></div>
+        </section>`;
+      const renderList = (term = "") => {
+        const k = term.trim().toLowerCase();
+        const rows = k ? subs.filter((s) => s.code.toLowerCase().includes(k) || s.email.toLowerCase().includes(k)) : subs;
+        document.getElementById("results").innerHTML = rows.map((s) => `
+          <article class="card">
+            <span class="badge">${esc(STATUS_LABELS[s.status] || s.status)}</span>
+            <h2 style="margin-top:10px">${esc(s.title)}</h2>
+            <p><strong>${esc(s.code)}</strong> · ${esc(s.area || "")}</p>
+            <p style="margin-top:8px">${esc(s.note || "")}</p>
+          </article>`).join("") || `<p>Sem resultados.</p>`;
+      };
+      renderList();
+      document.getElementById("q").addEventListener("input", (e) => renderList(e.target.value));
+    } catch (err) {
+      document.getElementById("app").innerHTML = `<section class="card"><h1>Erro</h1><p>${esc(err?.message || err)}</p></section>`;
+    }
   </script>
 </body>
 </html>

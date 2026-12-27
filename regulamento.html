@@ -4,24 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Regulamento · História em Movimento</title>
-  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header id="site-header" class="site-header"></header>
   <main id="app" class="wrap main"></main>
   <footer id="site-footer" class="site-footer"></footer>
   <script type="module">
-    import { getSiteData, mountChrome, esc } from "./assets/app.js";
-    const site = await getSiteData();
-    mountChrome(site, "regulamento.html");
-    const reg = site.regulation || {};
-    document.getElementById("app").innerHTML = `
-      <section class="card">
-        <h1>${esc(reg.title || "Regulamento")}</h1>
-        <ul style="line-height:1.9;color:var(--muted)">
-          ${(reg.items || []).map((item) => `<li>${esc(item)}</li>`).join("")}
-        </ul>
-      </section>`;
+    import { getSiteData, mountChrome, esc } from "./app.js";
+    try {
+      const site = await getSiteData();
+      mountChrome(site, "regulamento.html");
+      const reg = site.regulation || {};
+      document.getElementById("app").innerHTML = `
+        <section class="card">
+          <h1>${esc(reg.title || "Regulamento")}</h1>
+          <ul style="line-height:1.9;color:var(--muted)">
+            ${(reg.items || []).map((item) => `<li>${esc(item)}</li>`).join("")}
+          </ul>
+        </section>`;
+    } catch (err) {
+      document.getElementById("app").innerHTML = `<section class="card"><h1>Erro</h1><p>${esc(err?.message || err)}</p></section>`;
+    }
   </script>
 </body>
 </html>

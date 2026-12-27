@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Início · História em Movimento</title>
-  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header id="site-header" class="site-header"></header>
   <main id="app" class="wrap main"></main>
   <footer id="site-footer" class="site-footer"></footer>
   <script type="module">
-    import { getSiteData, mountChrome, esc } from "./assets/app.js";
+    import { getSiteData, mountChrome, esc } from "./app.js";
     const site = await getSiteData();
     mountChrome(site, "index.html");
     const call = site.call || {};
